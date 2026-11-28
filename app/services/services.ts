@@ -204,7 +204,7 @@ export const services: Service[] = [
     slug: "sculptures",
 
     image:
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794228974/s26.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795857317/hz14_1.png",
 
     heroImage:
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794233006/s28_1.png",
@@ -225,9 +225,9 @@ export const services: Service[] = [
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789723339/s16.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789723338/s15.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789723336/s14.png",
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794228974/s26.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795857317/hz14_1.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1790261039/s1.png",
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1790261025/s4.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795857316/hz15_1.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1790261024/s2.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794233006/s28_1.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1790261130/s9.png",
@@ -236,7 +236,7 @@ export const services: Service[] = [
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794228980/s24.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794228981/s22.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794228973/s27.png",
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794461907/sp5.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795857314/hz16_1.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794461906/sp23.png",
 
       
@@ -442,7 +442,7 @@ export const services: Service[] = [
     gallery: [
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789721085/mt14.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789721072/mt8.png",
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789721072/mt2.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795805071/sa9.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789721070/mt4.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789721066/mt13.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789721065/mt12.png",
