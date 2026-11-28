@@ -30,6 +30,7 @@ export default function ServicePage() {
 
   const service = services.find((item) => item.slug === slug);
 
+  
   /* =====================================================
      PAGE ANIMATIONS
   ===================================================== */
@@ -38,38 +39,33 @@ export default function ServicePage() {
     if (!pageRef.current) return;
 
     const ctx = gsap.context(() => {
-      /* HERO */
+
+      /* HERO ANIMATION */
 
       gsap.from(".service-hero-content", {
-        y: 60,
+        y: 40,
         opacity: 0,
         duration: 1.2,
         ease: "power3.out",
       });
 
-      /* COLLAGE IMAGES */
+      /* GALLERY IMAGES */
 
-      gsap.utils
-        .toArray<HTMLElement>(".gallery-card")
-        .forEach((card, index) => {
-          gsap.from(card, {
-            y: 70,
-            opacity: 0,
-            duration: 1,
-            delay: (index % 5) * 0.05,
-            ease: "power3.out",
+      gsap.from(".gallery-card", {
+        y: 35,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.08,
+        ease: "power3.out",
+        delay: 0.3,
+      });
 
-            scrollTrigger: {
-              trigger: card,
-              start: "top 92%",
-              once: true,
-            },
-          });
-        });
     }, pageRef);
 
     return () => ctx.revert();
+
   }, [slug]);
+
 
   /* =====================================================
      SLIDER
