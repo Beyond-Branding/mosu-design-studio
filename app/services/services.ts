@@ -342,11 +342,11 @@ export const services: Service[] = [
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803655/cb14.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803655/cb15.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803654/cb17.png",
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803653/cb16.png",
+     
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803651/cb18.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803651/cb19.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803649/cb20.png",
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803649/cb21.png",
+      
       
       
     ],
