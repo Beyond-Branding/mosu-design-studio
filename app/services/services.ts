@@ -204,7 +204,7 @@ export const services: Service[] = [
     slug: "sculptures",
 
     image:
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795857317/hz14_1.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789723336/s14.png",
 
     heroImage:
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1794233006/s28_1.png",
@@ -263,7 +263,7 @@ export const services: Service[] = [
     slug: "lighting",
 
     image:
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789719907/l14.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796138782/cb32_1.png",
 
     heroImage:
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789719907/l13.png",
@@ -320,7 +320,7 @@ export const services: Service[] = [
     slug: "mirrors-chandeliers",
 
     image:
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1790261310/m3.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803651/cb18.png",
 
     heroImage:
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803620/cb1.png",

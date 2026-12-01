@@ -1,23 +1,43 @@
+
+/* =========================
+   PAGE
+========================= */
+
 .page {
   background: #242323;
   min-height: 100vh;
   padding: 9rem 2rem 6rem;
 }
 
+/* =========================
+   TITLE
+========================= */
+
 .title {
   text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(3rem, 5vw, 5rem);
   font-weight: 900;
   text-transform: uppercase;
   margin-bottom: 5rem;
   color: #fff;
+  letter-spacing: -0.035em;
+  text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.45);
 }
+
+/* =========================
+   GRID
+========================= */
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
+
+/* =========================
+   CARD
+========================= */
 
 .card {
   position: relative;
@@ -27,10 +47,18 @@
   background: #242323;
 }
 
+/* =========================
+   IMAGE
+========================= */
+
 .image {
   object-fit: cover;
   transition: all 0.8s ease;
 }
+
+/* =========================
+   OVERLAY
+========================= */
 
 .overlay {
   position: absolute;
@@ -39,20 +67,35 @@
   transition: 0.6s;
 }
 
+/* =========================
+   CONTENT
+========================= */
+
 .content {
   position: absolute;
   left: 3rem;
-  bottom: 3rem;
+  bottom: 1.8rem;
   z-index: 2;
 }
 
+/* =========================
+   PRODUCT HEADING
+========================= */
+
 .heading {
   color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(2.3rem, 3vw, 3.8rem);
   font-weight: 900;
   line-height: 1;
   text-transform: uppercase;
+  letter-spacing: -0.035em;
+  text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.45);
 }
+
+/* =========================
+   BUTTON
+========================= */
 
 .button {
   margin-top: 2rem;
@@ -72,7 +115,9 @@
   transition: all 0.45s ease;
 }
 
-/* Hover */
+/* =========================
+   HOVER EFFECTS
+========================= */
 
 .card:hover .image {
   transform: scale(1.08);
@@ -88,7 +133,13 @@
   transform: translateY(0);
 }
 
-/* Responsive */
+.card:hover .heading {
+  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (max-width: 1100px) {
   .grid {
@@ -100,9 +151,23 @@
   }
 }
 
+/* =========================
+   MOBILE
+========================= */
+
 @media (max-width: 768px) {
   .page {
     padding: 7rem 1rem 4rem;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    margin-bottom: 3rem;
+  }
+
+  .content {
+    left: 1.5rem;
+    bottom: 1.5rem;
   }
 
   .heading {

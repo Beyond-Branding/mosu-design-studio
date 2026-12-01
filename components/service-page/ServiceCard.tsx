@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -110,137 +111,142 @@ export default function ServiceCard({
       </div>
 
       {/* CONTENT */}
-<div
-  className="
-    absolute
-    inset-x-5
-    bottom-8
-    z-20
-    flex
-    flex-col
-    items-center
-    text-center
+      <div
+        className="
+          absolute
+          inset-x-5
+          bottom-2
 
-    sm:inset-x-8
-    sm:bottom-10
+          z-20
+          flex
+          flex-col
+          items-center
+          text-center
 
-    lg:left-12
-    lg:right-12
-    lg:bottom-14
-  "
->
-  {/* SUBTITLE */}
-  {subtitle && (
-    <p
-      className="
-        mb-6
-        text-[8px]
-        font-medium
-        uppercase
-        tracking-[0.35em]
-        text-white/65
+          sm:inset-x-8
+          sm:bottom-4
 
-        sm:mb-7
-        sm:text-[9px]
-      "
-    >
-      {subtitle}
-    </p>
-  )}
 
-  {/* TITLE */}
-  <h2
-    className="
-      max-w-[90%]
-      text-center
-      font-extrabold
-      uppercase
-      leading-[1.02]
-     tracking-[0.02em]
-      text-white
+          lg:left-12
+          lg:right-12
+          lg:bottom-5
+        "
+      >
+        {/* SUBTITLE */}
+        {subtitle && (
+          <p
+            className="
+              mb-5
+              text-[8px]
+              font-medium
+              uppercase
+              tracking-[0.35em]
+              text-white/65
 
-      text-2xl
-      sm:text-3xl
-      md:text-4xl
-      lg:text-5xl
-      xl:text-6xl
-    "
-  >
-    {title}
-  </h2>
+              sm:mb-6
+              sm:text-[9px]
+            "
+          >
+            {subtitle}
+          </p>
+        )}
 
-  {/* DESCRIPTION */}
-  {description && (
-    <p
-      className="
-        mt-6
-        max-w-[440px]
-        translate-y-4
-        text-center
-        text-[11px]
-        font-normal
-        leading-[1.7]
-        tracking-[0.01em]
-        text-white/70
-        opacity-0
+        {/* TITLE */}
+        <h2
+          className="
+            max-w-[95%]
+            text-center
+            font-[Arial,sans-serif]
+            font-black
+            uppercase
+            leading-[0.98]
+            tracking-[-0.035em]
+            text-white
 
-        transition-all
-        duration-700
+            text-2xl
+            sm:text-3xl
+            md:text-4xl
+            lg:text-5xl
+            xl:text-6xl
 
-        group-hover:translate-y-0
-        group-hover:opacity-100
+            [text-shadow:2px_3px_5px_rgba(0,0,0,0.45)]
+          "
+        >
+          {title}
+        </h2>
 
-        sm:mt-7
-        sm:text-xs
-        md:text-sm
-      "
-    >
-      {description}
-    </p>
-  )}
+        {/* DESCRIPTION */}
+        {description && (
+          <p
+            className="
+              mt-6
+              max-w-[440px]
+              translate-y-4
+              text-center
+              text-[11px]
+              font-normal
+              leading-[1.7]
+              tracking-[0.01em]
+              text-white/70
+              opacity-0
 
-  {/* LEARN MORE */}
-  <span
-    className="
-      mt-8
-      inline-flex
-      items-center
-      justify-center
-      gap-3
+              transition-all
+              duration-700
 
-      rounded-full
-      bg-white
-      px-7
-      py-3
+              group-hover:translate-y-0
+              group-hover:opacity-100
 
-      text-[9px]
-      font-semibold
-      uppercase
-      tracking-[0.2em]
-      text-black
+              sm:mt-7
+              sm:text-xs
+              md:text-sm
+            "
+          >
+            {description}
+          </p>
+        )}
 
-      translate-y-3
-      opacity-0
+        {/* LEARN MORE */}
+        <span
+          className="
+            mt-8
+            inline-flex
+            items-center
+            justify-center
+            gap-3
 
-      transition-all
-      duration-700
+            rounded-full
+            bg-white
+            px-7
+            py-3
 
-      group-hover:translate-y-0
-      group-hover:opacity-100
+            text-[9px]
+            font-semibold
+            uppercase
+            tracking-[0.2em]
+            text-black
 
-      sm:mt-9
-      sm:px-8
-      sm:py-3.5
-      sm:text-[10px]
+            translate-y-3
+            opacity-0
 
-      md:text-xs
-    "
-  >
-    Learn More
+            transition-all
+            duration-700
 
-    <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5" />
-  </span>
-</div>
+            group-hover:translate-y-0
+            group-hover:opacity-100
+
+            sm:mt-9
+            sm:px-8
+            sm:py-3.5
+            sm:text-[10px]
+
+            md:text-xs
+          "
+        >
+          Learn More
+
+          <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5" />
+        </span>
+      </div>
 
       {/* BOTTOM GRADIENT */}
       <div
