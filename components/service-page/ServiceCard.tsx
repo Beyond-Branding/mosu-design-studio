@@ -152,28 +152,31 @@ export default function ServiceCard({
         )}
 
         {/* TITLE */}
-        <h2
-          className="
-            max-w-[95%]
-            text-center
-            font-[Arial,sans-serif]
-            font-black
-            uppercase
-            leading-[0.98]
-            tracking-[-0.035em]
-            text-white
+        
+{/* TITLE */}
+<h2
+  className="
+    max-w-[95%]
+    text-center
+    font-extrabold
+    font-bold
+    uppercase
+    leading-[1.1]
+    tracking-[0.02em]
+    text-white
 
-            text-2xl
-            sm:text-3xl
-            md:text-4xl
-            lg:text-5xl
-            xl:text-6xl
+    text-[clamp(1.5rem,2.8vw,2.8rem)]
 
-            [text-shadow:2px_3px_5px_rgba(0,0,0,0.45)]
-          "
-        >
-          {title}
-        </h2>
+    [word-spacing:0.1em]
+
+    [-webkit-text-stroke:0.4px_rgba(255,255,255,0.7)]
+
+    [text-shadow:0_1px_3px_rgba(0,0,0,0.7),0_3px_10px_rgba(0,0,0,0.55),0_0_2px_rgba(255,255,255,0.5)]
+  "
+>
+  {title}
+</h2>
+
 
         {/* DESCRIPTION */}
         {description && (
