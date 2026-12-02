@@ -67,7 +67,7 @@ export const projects: Project[] = [
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795864071/tg3.png",
 
     heroImage:
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1790360851/12_3.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796200552/taj3_1.png",
 
     mapImage:
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789644201/goa.png",
@@ -104,8 +104,6 @@ export const projects: Project[] = [
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863728/tg7.png",
 
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863599/tg8.png",
-  "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863585/tg9.png",
-  "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863678/tg10.png",
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795866478/tg11.png",
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795864101/tg14.png",
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795864105/tg15.png",
@@ -126,7 +124,7 @@ export const projects: Project[] = [
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863702/tg30.png",
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863733/tg31.png",
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863705/tg32.png",
-  "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795864084/tg33.png",
+  "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796200974/tg33_1_1.png",
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863708/tg34.png",
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863709/tg35.png",
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863588/tg36.png",
