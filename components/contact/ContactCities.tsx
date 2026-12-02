@@ -15,7 +15,6 @@ export default function ContactCities() {
         <div className="mx-auto w-full max-w-3xl">
 
           {cities.map((city) => {
-            const isMumbai = city.name.toLowerCase() === "mumbai";
             const isActive = hovered === city.id;
 
             return (
@@ -23,20 +22,16 @@ export default function ContactCities() {
                 key={city.id}
                 onMouseEnter={() => setHovered(city.id)}
                 onMouseLeave={() => setHovered(null)}
-                onClick={
-                  isMumbai
-                    ? () => setSelectedCity(city)
-                    : undefined
-                }
-                className={`
+                onClick={() => setSelectedCity(city)}
+                className="
                   border-b
                   border-white/20
                   py-5
                   transition-colors
                   duration-300
                   md:py-7
-                  ${isMumbai ? "cursor-pointer" : "cursor-default"}
-                `}
+                  cursor-pointer
+                "
               >
                 <div className="text-center">
 
