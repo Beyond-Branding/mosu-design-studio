@@ -11,10 +11,13 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className={styles.card}
-    >
+   
+<Link
+  href={`/projects/${project.slug}`}
+  scroll={true}
+  className={styles.card}
+>
+
       <Image
         src={project.image}
         alt={project.title}
