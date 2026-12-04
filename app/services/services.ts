@@ -104,6 +104,15 @@ export const services: Service[] = [
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1793383414/at52.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1793383413/at51.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795854620/kol1ii.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406059/tp2.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406060/tp1.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406204/tp4_1.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406206/tp5_1.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406206/tp7_1.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406207/tp6_1.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs9.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs5.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404114/tvs2.png",
 
      
       
@@ -180,6 +189,16 @@ export const services: Service[] = [
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803160/bi3.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795874999/hz12_1.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795857081/ti1_1_1.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404112/tvs3.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs10.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs4.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs6.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs8.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs7.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs11.png",
+
+
+
       
     ],
 
