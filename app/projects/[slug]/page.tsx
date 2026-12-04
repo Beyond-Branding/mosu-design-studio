@@ -157,6 +157,10 @@ useLayoutEffect(() => {
     };
   }, [galleryOpen]);
 
+  useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
+
   /*
    * KEYBOARD CONTROLS
    */

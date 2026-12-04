@@ -139,6 +139,13 @@ export const projects: Project[] = [
    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863592/tg45.png",
    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863722/tg46.png",
    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795863739/tg48.png",
+   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406204/tp0_1.png",
+   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406060/tp1.png",
+   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406059/tp2.png",
+   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406204/tp4_1.png",
+   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406206/tp5_1.png",
+   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406207/tp6_1.png",
+   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796406206/tp7_1.png",
 
 
 
@@ -702,6 +709,49 @@ export const projects: Project[] = [
 
 
     
+  ],
+},
+
+{
+  title: "TVS BANGALORE",
+  slug: "tvs-bangalore",
+
+  category: "INSTITUTIONS",
+  location: "KARNATAKA, INDIA",
+  status: "COMPLETED",
+  type: "INSTITUTION",
+  designStyle: "Contemporary",
+
+  image: "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs7.png",
+  heroImage: "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs8.png",
+  mapImage: "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404112/karnataka_map.png",
+
+  description:
+    "To introduce a distinct artistic identity across the interiors of TVS Bangalore through bespoke artworks that complement the architecture and reflect the character of each space.",
+
+  brief:
+    "To introduce a distinct artistic identity across the interiors of TVS Bangalore through bespoke artworks that complement the architecture and reflect the character of each space.",
+
+  concept:
+    "Geometry, abstraction and material exploration became the foundation of the project. Layered textures, monochromatic palettes and sculptural forms created a sense of individuality across spaces while maintaining a cohesive artistic language.",
+
+  execution:
+    "Textured canvas artworks, monochromatic framed illustrations, geometric metal installations, layered wooden wall art, three-dimensional relief artworks and mixed-media compositions.",
+
+  gallery: [
+    // Add gallery image URLs here
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404112/tvs3.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs11.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs10.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404113/tvs1.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404114/tvs2.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs5.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs6.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs7.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs9.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs11.png",
+    
+
   ],
 },
 
