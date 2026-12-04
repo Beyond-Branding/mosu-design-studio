@@ -749,7 +749,7 @@ export const projects: Project[] = [
     "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs6.png",
     "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs7.png",
     "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs9.png",
-    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404110/tvs11.png",
+    "https://res.cloudinary.com/i1hfhoaw/image/upload/v1796404111/tvs4.png",
     
 
   ],
