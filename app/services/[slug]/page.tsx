@@ -199,6 +199,7 @@ export default function ServicePage() {
           fill
           priority
           sizes="100vw"
+          unoptimized
           className="object-cover"
         />
 
@@ -352,6 +353,7 @@ export default function ServicePage() {
                       (max-width: 1280px) 33vw,
                       25vw
                     "
+                    unoptimized
                     className="
                       block
                       h-auto
@@ -681,6 +683,7 @@ export default function ServicePage() {
               alt={`${service.title} ${activeImage + 1}`}
               fill
               sizes="90vw"
+              unoptimized
               className="object-contain"
               priority
             />
