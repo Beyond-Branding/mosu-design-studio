@@ -1,9 +1,11 @@
+
 "use client";
 
 interface FilterBarProps {
   activeFilter: string;
   setActiveFilter: React.Dispatch<React.SetStateAction<string>>;
 }
+
 const filters = [
   "ALL",
   "HOSPITALITY",
@@ -26,16 +28,23 @@ export default function FilterBar({
         background: "#242323",
         borderTop: "1px solid rgba(255,255,255,0.14)",
         borderBottom: "1px solid rgba(255,255,255,0.14)",
-        overflow: "hidden",
+        overflowX: "auto",
+        overflowY: "hidden",
+        scrollbarWidth: "none",
+        WebkitOverflowScrolling: "touch",
       }}
+      className="filter-bar"
     >
       <div
+        className="filter-items"
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: "120px",
+          gap: "clamp(24px, 8vw, 120px)",
           whiteSpace: "nowrap",
+          minWidth: "max-content",
+          padding: "0 20px",
         }}
       >
         {filters.map((filter) => (
@@ -65,7 +74,6 @@ export default function FilterBar({
           >
             {filter}
 
-            {/* Active underline */}
             {activeFilter === filter && (
               <span
                 style={{
@@ -81,6 +89,37 @@ export default function FilterBar({
           </button>
         ))}
       </div>
+
+      <style jsx>{`
+        .filter-bar::-webkit-scrollbar {
+          display: none;
+        }
+
+        @media (max-width: 767px) {
+          .filter-bar {
+            height: 58px !important;
+            justify-content: flex-start !important;
+          }
+
+          .filter-items {
+            justify-content: flex-start !important;
+            gap: 32px !important;
+            padding: 0 22px !important;
+          }
+
+          .filter-items button {
+            font-size: 11px !important;
+            letter-spacing: 0.1em !important;
+            padding: 22px 0 !important;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .filter-items {
+            gap: 26px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
