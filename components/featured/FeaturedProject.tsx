@@ -145,127 +145,148 @@ export default function FeaturedProjects() {
 
           
 
-          {/* =================================================
-              PROJECT CONTENT
-          ================================================= */}
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center text-white">
-            {/* Category */}
-            <p
-              className="
-                mb-5
-                text-[9px]
-                uppercase
-                tracking-[0.45em]
-                text-white/60
-              "
-            >
-              {project.category}
-            </p>
+      
+{/* =================================================
+    PROJECT CONTENT
+================================================= */}
+<div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-5 text-center text-white">
 
-            {/* Title */}
-            <h2
-  className="
-    max-w-[1100px]
-    text-[1.7rem]
-    font-semibold
-    uppercase
-    leading-[1.08]
-    tracking-[0.04em]
-    [word-spacing:0.12em]
-    sm:text-[2.5rem]
-    md:text-[3.2rem]
-    lg:text-[4rem]
-    xl:text-[4.8rem]
-  "
->
-  {project.title}
-</h2>
-
-            {/* Location */}
-            <p
-              className="
-                mt-5
-                text-[9px]
-                uppercase
-                tracking-[0.35em]
-                text-white/65
-                sm:text-[10px]
-              "
-            >
-              {project.location}
-            </p>
-
-            {/* Description */}
-           {/* Description */}
-{project.description && (
+  {/* Category */}
   <p
     className="
-      mt-8
-      max-w-[780px]
-      text-[18px]
-      font-light
-      leading-[1.9]
-      tracking-[0.035em]
-      text-white/80
-
-      sm:mt-9
-      sm:text-base
-      md:text-lg
-      lg:text-xl
-      lg:leading-[1.85]
+      mb-3
+      text-[9px]
+      uppercase
+      tracking-[0.35em]
+      text-white/60
+      sm:mb-3
+      md:mb-4
+      md:tracking-[0.4em]
+      lg:mb-5
+      lg:tracking-[0.45em]
     "
   >
-    {project.description}
+    {project.category}
   </p>
-)}
-            {/* =================================================
-                VIEW PROJECT BUTTON
-            ================================================= */}
-            <Link
-              href={`/projects/${project.slug}`}
-              className="
-                group
-                mt-9
-                inline-flex
-                items-center
-                gap-4
-                rounded-full
-                border
-                border-white/80
-                bg-white
-                px-7
-                py-3.5
-                text-[9px]
-                uppercase
-                tracking-[0.3em]
-                text-black
-                transition-all
-                duration-500
-                hover:bg-transparent
-                hover:text-white
-              "
-            >
-              <span>View Project</span>
 
-              <span
-                className="
-                  flex
-                  h-6
-                  w-6
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-black
-                  text-white
-                  transition-transform
-                  duration-500
-                  group-hover:translate-x-1
-                "
-              >
-                ↗
-              </span>
-            </Link>
-          </div>
+  {/* Title */}
+  <h2
+    className="
+      max-w-[1100px]
+      text-[1.7rem]
+      font-semibold
+      uppercase
+      leading-[1.08]
+      tracking-[0.04em]
+      [word-spacing:0.12em]
+      sm:text-[2.5rem]
+      md:text-[3.2rem]
+      lg:text-[4rem]
+      xl:text-[4.8rem]
+    "
+  >
+    {project.title}
+  </h2>
+
+  {/* Location */}
+  <p
+    className="
+      mt-3
+      text-[9px]
+      uppercase
+      tracking-[0.3em]
+      text-white/65
+      sm:mt-3
+      sm:text-[10px]
+      md:mt-4
+      lg:mt-5
+      lg:tracking-[0.35em]
+    "
+  >
+    {project.location}
+  </p>
+
+  {/* Description */}
+  {project.description && (
+    <p
+      className="
+        mt-4
+        max-w-[780px]
+        text-[13px]
+        font-light
+        leading-[1.65]
+        tracking-[0.025em]
+        text-white/80
+        sm:mt-5
+        sm:text-sm
+        sm:leading-[1.7]
+        md:mt-5
+        md:text-base
+        md:leading-[1.75]
+        lg:mt-8
+        lg:text-xl
+        lg:leading-[1.85]
+        lg:tracking-[0.035em]
+      "
+    >
+      {project.description}
+    </p>
+  )}
+
+  {/* View Project Button */}
+  <Link
+    href={`/projects/${project.slug}`}
+    className="
+      group
+      mt-5
+      inline-flex
+      items-center
+      gap-3
+      rounded-full
+      border
+      border-white/80
+      bg-white
+      px-6
+      py-3
+      text-[9px]
+      uppercase
+      tracking-[0.25em]
+      text-black
+      transition-all
+      duration-500
+      hover:bg-transparent
+      hover:text-white
+      sm:mt-6
+      sm:px-7
+      sm:py-3.5
+      md:mt-7
+      lg:mt-9
+      lg:gap-4
+      lg:tracking-[0.3em]
+    "
+  >
+    <span>View Project</span>
+
+    <span
+      className="
+        flex
+        h-6
+        w-6
+        items-center
+        justify-center
+        rounded-full
+        bg-black
+        text-white
+        transition-transform
+        duration-500
+        group-hover:translate-x-1
+      "
+    >
+      ↗
+    </span>
+  </Link>
+</div>
+
 
           {/* =================================================
               PROJECT NUMBER
