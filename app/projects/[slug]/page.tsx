@@ -267,170 +267,213 @@ useLayoutEffect(() => {
           </div>
         </section>
 
-        {/* 02 — PROJECT INFORMATION */}
+{/* 02 — PROJECT INFORMATION */}
 
-        {isCombined ? (
-          <section className="w-full bg-[#242323] px-5 py-20 text-white sm:px-8 md:px-12 lg:px-16 lg:py-28">
-            <div className="mx-auto max-w-[1500px]">
+{isCombined ? (
+  <section className="w-full bg-[#242323] px-5 py-20 text-white sm:px-8 md:px-12 lg:px-16 lg:py-28">
+    <div className="mx-auto max-w-[1500px]">
 
-              {/* PROJECT DETAILS */}
+      {/* PROJECT DETAILS */}
 
-              <div className="grid grid-cols-2 gap-x-8 gap-y-8 border-b border-white/15 pb-10 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-8 border-b border-white/15 pb-10 md:grid-cols-4">
 
-                <div>
-                  <p className="text-[9px] uppercase tracking-[0.3em] text-white/40">
-                    Location
-                  </p>
-                  <p className="mt-3 text-[12px] uppercase tracking-wide sm:text-sm">
-                    {project.location}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[9px] uppercase tracking-[0.3em] text-white/40">
-                    Design Style
-                  </p>
-                  <p className="mt-3 text-[12px] uppercase tracking-wide sm:text-sm">
-                    {project.designStyle || "Contemporary"}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[9px] uppercase tracking-[0.3em] text-white/40">
-                    Status
-                  </p>
-                  <p className="mt-3 text-[12px] uppercase tracking-wide sm:text-sm">
-                    {project.status || "COMPLETED"}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[9px] uppercase tracking-[0.3em] text-white/40">
-                    Project Type
-                  </p>
-                  <p className="mt-3 text-[12px] uppercase tracking-wide sm:text-sm">
-                    {project.type || "PROJECT"}
-                  </p>
-                </div>
-
-              </div>
-
-              {/* INDIVIDUAL PROJECT DESCRIPTIONS */}
-
-<div className="pt-14 md:pt-20 lg:pt-24">
-  <p className="mb-14 text-[9px] uppercase tracking-[0.4em] text-white/40 md:mb-20">
-    Project Overview
-  </p>
-
-  <div className="space-y-20 md:space-y-24 lg:space-y-28">
-    {project.subProjects?.map((subProject, index) => (
-      <div
-        key={`${subProject.name}-${index}`}
-        className="
-          grid
-          grid-cols-1
-          gap-7
-          border-b
-          border-white/15
-          pb-16
-          last:border-0
-          last:pb-0
-
-          md:grid-cols-[0.34fr_0.66fr]
-          md:items-start
-          md:gap-16
-          md:pb-20
-
-          lg:gap-16
-          lg:pb-24
-        "
-      >
-        {/* PROJECT TITLE */}
-        <div className="min-w-0">
-          <p className="mb-5 text-[9px] uppercase tracking-[0.35em] text-white/40 md:mb-7">
-            {String(index + 1).padStart(2, "0")} — Project
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.3em] text-white/40">
+            Location
           </p>
-
-          <h2
-            className="
-              max-w-[520px]
-              text-[clamp(1.65rem,2.5vw,2.5rem)]
-              font-light
-              uppercase
-              leading-[1.18]
-              tracking-[0.015em]
-              text-white
-            "
-          >
-            {subProject.name}
-          </h2>
+          <p className="mt-3 text-[12px] uppercase tracking-wide sm:text-sm">
+            {project.location}
+          </p>
         </div>
 
-        {/* PROJECT DESCRIPTION */}
-        <div className="min-w-0 md:pt-0">
-          {subProject.description && (
-            <p
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.3em] text-white/40">
+            Design Style
+          </p>
+          <p className="mt-3 text-[12px] uppercase tracking-wide sm:text-sm">
+            {project.designStyle || "Contemporary"}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.3em] text-white/40">
+            Status
+          </p>
+          <p className="mt-3 text-[12px] uppercase tracking-wide sm:text-sm">
+            {project.status || "COMPLETED"}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.3em] text-white/40">
+            Project Type
+          </p>
+          <p className="mt-3 text-[12px] uppercase tracking-wide sm:text-sm">
+            {project.type || "PROJECT"}
+          </p>
+        </div>
+
+      </div>
+
+      {/* INDIVIDUAL PROJECT DESCRIPTIONS */}
+
+      <div className="pt-14 md:pt-20 lg:pt-24">
+        <p className="mb-14 text-[9px] uppercase tracking-[0.4em] text-white/40 md:mb-20">
+          Project Overview
+        </p>
+
+        <div className="space-y-20 md:space-y-24 lg:space-y-28">
+          {project.subProjects?.map((subProject, index) => (
+            <div
+              key={`${subProject.name}-${index}`}
               className="
-                max-w-[950px]
-                text-[clamp(1.2rem,2vw,2rem)]
-                font-light
-                leading-[1.6]
-                tracking-[0.005em]
-                text-white/80
+                grid grid-cols-1 gap-7
+                border-b border-white/15 pb-16
+                last:border-0 last:pb-0
+                md:grid-cols-[0.34fr_0.66fr]
+                md:items-start md:gap-16 md:pb-20
+                lg:gap-16 lg:pb-24
               "
             >
-              {subProject.description}
-            </p>
-          )}
+              <div className="min-w-0">
+                <p className="mb-5 text-[9px] uppercase tracking-[0.35em] text-white/40 md:mb-7">
+                  {String(index + 1).padStart(2, "0")} — Project
+                </p>
+
+                <h2 className="max-w-[520px] text-[clamp(1.65rem,2.5vw,2.5rem)] font-light uppercase leading-[1.18] tracking-[0.015em] text-white">
+                  {subProject.name}
+                </h2>
+              </div>
+
+              <div className="min-w-0">
+                {subProject.description && (
+                  <p className="max-w-[950px] text-[clamp(1.2rem,2vw,2rem)] font-light leading-[1.6] tracking-[0.005em] text-white/80">
+                    {subProject.description}
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-    ))}
-  </div>
-</div>
-            </div>
-          </section>
-        ) : (
-          <section className="relative min-h-[500px] w-full overflow-hidden bg-[#242323] md:h-[480px] md:min-h-0 lg:h-[390px] lg:min-h-0">
 
-            {project.mapImage && (
-              <div className="absolute left-1/2 top-[42%] h-[190px] w-[270px] -translate-x-1/2 -translate-y-1/2 bg-[#242323] sm:h-[220px] sm:w-[320px] md:top-1/2 md:h-[290px] md:w-[400px]">
-                <Image
-                  src={project.mapImage}
-                  alt={`${project.title} location map`}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            )}
+    </div>
+  </section>
+) : (
+  <section className="relative w-full overflow-hidden bg-[#242323] text-white md:h-[480px] md:min-h-0 lg:h-[390px]">
 
-            <div className="absolute left-5 top-[55%] z-10 sm:left-8 sm:top-[58%] md:left-[2%] md:top-1/2 md:-translate-y-1/2">
-              <p className="text-[9px] uppercase tracking-[0.25em] text-white/50 sm:text-[10px] md:text-[12px] md:tracking-[0.3em]">
-                Design Style
-              </p>
+    {/* DESKTOP LAYOUT */}
 
-              <p className="mt-1 text-[12px] font-medium uppercase tracking-[-0.03em] sm:text-[14px] md:mt-2 md:text-[15px]">
-                {project.designStyle || "Contemporary"}
-              </p>
-            </div>
+    <div className="relative hidden h-full w-full items-center md:flex">
 
-            <div className="absolute right-5 top-[55%] z-10 sm:right-8 sm:top-[58%] md:right-[20%] md:top-1/2 md:-translate-y-1/2">
-              <p className="text-[12px] font-medium uppercase leading-[1.05] tracking-[-0.03em] sm:text-[14px] md:text-[15px]">
-                {project.status || "COMPLETED"}
-              </p>
+      {project.mapImage && (
+        <div className="absolute left-1/2 top-1/2 h-[290px] w-[400px] -translate-x-1/2 -translate-y-1/2 bg-[#242323]">
+          <Image
+            src={project.mapImage}
+            alt={`${project.title} location map`}
+            fill
+            sizes="400px"
+            className="object-contain"
+          />
+        </div>
+      )}
 
-              <p className="text-[12px] font-medium uppercase leading-[1.05] tracking-[-0.03em] sm:text-[14px] md:text-[15px]">
-                {project.type || "PROJECT"}
-              </p>
-            </div>
+      <div className="absolute left-[2%] top-1/2 -translate-y-1/2">
+        <p className="text-[12px] uppercase tracking-[0.3em] text-white/50">
+          Design Style
+        </p>
 
-            <div className="absolute bottom-10 left-5 z-10 sm:bottom-12 sm:left-8 md:bottom-auto md:left-auto md:right-[2%] md:top-1/2 md:-translate-y-1/2">
-              <p className="text-[12px] font-medium uppercase sm:text-[14px] md:text-[15px]">
-                {project.area || ""}
-              </p>
-            </div>
+        <p className="mt-2 text-[15px] font-medium uppercase tracking-[-0.03em]">
+          {project.designStyle || "Contemporary"}
+        </p>
+      </div>
 
-          </section>
-        )}
+      <div className="absolute right-[20%] top-1/2 -translate-y-1/2">
+        <p className="text-[15px] font-medium uppercase leading-[1.05] tracking-[-0.03em]">
+          {project.status || "COMPLETED"}
+        </p>
+
+        <p className="text-[15px] font-medium uppercase leading-[1.05] tracking-[-0.03em]">
+          {project.type || "PROJECT"}
+        </p>
+      </div>
+
+      <div className="absolute right-[2%] top-1/2 -translate-y-1/2">
+        <p className="text-[15px] font-medium uppercase">
+          {project.area || ""}
+        </p>
+      </div>
+
+    </div>
+
+
+    {/* MOBILE LAYOUT */}
+
+    <div className="flex flex-col px-5 py-10 sm:px-8 sm:py-12 md:hidden">
+
+      {/* MAP */}
+
+      {project.mapImage && (
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-[420px]">
+          <Image
+            src={project.mapImage}
+            alt={`${project.title} location map`}
+            fill
+            sizes="(max-width: 640px) 100vw, 420px"
+            className="object-contain"
+          />
+        </div>
+      )}
+
+      {/* PROJECT INFORMATION */}
+
+      <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-7">
+
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.25em] text-white/45">
+            Design Style
+          </p>
+
+          <p className="mt-2 text-[12px] font-medium uppercase tracking-wide">
+            {project.designStyle || "Contemporary"}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.25em] text-white/45">
+            Status
+          </p>
+
+          <p className="mt-2 text-[12px] font-medium uppercase tracking-wide">
+            {project.status || "COMPLETED"}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.25em] text-white/45">
+            Project Type
+          </p>
+
+          <p className="mt-2 text-[12px] font-medium uppercase tracking-wide">
+            {project.type || "PROJECT"}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.25em] text-white/45">
+            Area
+          </p>
+
+          <p className="mt-2 text-[12px] font-medium uppercase tracking-wide">
+            {project.area || "—"}
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+)}
 
         {/* 03 — FIRST IMAGE (NORMAL PROJECTS ONLY) */}
 
