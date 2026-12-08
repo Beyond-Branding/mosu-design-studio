@@ -398,11 +398,7 @@ useLayoutEffect(() => {
         </p>
       </div>
 
-      <div className="absolute right-[2%] top-1/2 -translate-y-1/2">
-        <p className="text-[15px] font-medium uppercase">
-          {project.area || ""}
-        </p>
-      </div>
+     
 
     </div>
 
@@ -459,15 +455,7 @@ useLayoutEffect(() => {
           </p>
         </div>
 
-        <div>
-          <p className="text-[9px] uppercase tracking-[0.25em] text-white/45">
-            Area
-          </p>
-
-          <p className="mt-2 text-[12px] font-medium uppercase tracking-wide">
-            {project.area || "—"}
-          </p>
-        </div>
+        
 
       </div>
     </div>
