@@ -551,7 +551,7 @@ useLayoutEffect(() => {
             {conceptLines.map((line, lineIndex) => (
               <div
                 key={`${line}-${lineIndex}`}
-                className="concept-editorial-line absolute left-0 right-0 top-1/2 flex w-full -translate-y-1/2 items-center justify-center px-2 sm:px-4"
+                className="concept-editorial-line absolute left-0 right-0 top-[54%] flex w-full -translate-y-1/2 items-center justify-center px-2 sm:px-4"
               >
                 <h2
                   className="mx-auto flex w-full max-w-[1500px] flex-wrap items-center justify-center gap-x-[0.22em] gap-y-[0.08em] px-2 text-center font-semibold uppercase leading-[1.04] tracking-[0.005em] text-white text-[clamp(1.35rem,6vw,2.5rem)] sm:text-[clamp(1.7rem,5vw,3rem)] md:text-[clamp(2rem,3.8vw,3.5rem)] lg:text-[clamp(1.8rem,3.2vw,3.8rem)]"
