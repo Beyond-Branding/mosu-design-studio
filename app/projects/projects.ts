@@ -59,7 +59,7 @@ export const projects: Project[] = [
     category: "HOSPITALITY",
     location: "GOA, INDIA",
     status: "COMPLETED",
-    type: "INSTITUTIONS",
+    type: "HOSPITALITY",
     designStyle: "Coastal Contemporary",
     
 
