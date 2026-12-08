@@ -107,7 +107,7 @@ export default function Footer() {
           {/* RIGHT */}
 
           <p className="whitespace-nowrap">
-            MADE BY BEYOND BRANDING
+            MADE BY BEYOND BRANDINGG
           </p>
 
         </div>
