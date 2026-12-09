@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -20,76 +21,106 @@ export default function AboutHero() {
   const section = useRef<HTMLElement>(null);
   const title = useRef<HTMLDivElement>(null);
   const paragraph = useRef<HTMLParagraphElement>(null);
+  const mobileImage1 = useRef<HTMLDivElement>(null);
+  const mobileImage2 = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-  const element = section.current;
-  const titleElement = title.current;
-  const paragraphElement = paragraph.current;
+    const element = section.current;
+    const titleElement = title.current;
+    const paragraphElement = paragraph.current;
 
-  if (!element || !titleElement || !paragraphElement) return;
+    if (!element || !titleElement || !paragraphElement) return;
 
-  const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
-  /* ============================================================
-     TABLET + DESKTOP
-     ============================================================ */
+    /* ============================================================
+       TABLET + DESKTOP
+       ============================================================ */
 
-  mm.add("(min-width: 768px)", () => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: element,
-        start: "top top",
-        end: "+=200%",
-        scrub: true,
-        pin: true,
-      },
+    mm.add("(min-width: 768px)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: element,
+          start: "top top",
+          end: "+=200%",
+          scrub: true,
+          pin: true,
+        },
+      });
+
+      gsap.set(paragraphElement, {
+        opacity: 0,
+        y: 40,
+      });
+
+      tl.to(titleElement, {
+        scale: 0.7,
+        y: -20,
+        ease: "none",
+      });
+
+      tl.to(
+        paragraphElement,
+        {
+          opacity: 1,
+          y: 0,
+          ease: "none",
+        },
+        "-=0.2"
+      );
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
     });
 
-    gsap.set(paragraphElement, {
-      opacity: 0,
-      y: 40,
-    });
+    /* ============================================================
+       MOBILE
+       ============================================================ */
 
-    /*
-     * Keep WE'RE MOSU close to the center.
-     * Previously y: -120 pushed it too far upward.
-     */
-    tl.to(titleElement, {
-      scale: 0.7,
-      y: -20,
-      ease: "none",
-    });
+    mm.add("(max-width: 767px)", () => {
+      gsap.set(titleElement, {
+        clearProps: "all",
+      });
 
-    tl.to(
-      paragraphElement,
-      {
+      gsap.set(paragraphElement, {
         opacity: 1,
         y: 0,
-        ease: "none",
-      },
-      "-=0.2"
-    );
-  });
+      });
 
-  /* ============================================================
-     MOBILE
-     ============================================================ */
+      const images = [mobileImage1.current, mobileImage2.current];
 
-  mm.add("(max-width: 767px)", () => {
-    gsap.set(titleElement, {
-      clearProps: "all",
+      images.forEach((image) => {
+        if (!image) return;
+
+        gsap.fromTo(
+          image,
+          {
+            clipPath: "inset(0 0 100% 0)",
+            y: 60,
+            scale: 1.08,
+          },
+          {
+            clipPath: "inset(0 0 0% 0)",
+            y: 0,
+            scale: 1,
+            duration: 1.3,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: image,
+              start: "top 85%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      });
     });
 
-    gsap.set(paragraphElement, {
-      opacity: 1,
-      y: 0,
-    });
-  });
-
-  return () => {
-    mm.revert();
-  };
-}, []);
+    return () => {
+      mm.revert();
+    };
+  }, []);
 
   return (
     <section
@@ -161,12 +192,12 @@ export default function AboutHero() {
           </p>
         </div>
 
-        {/* ========================================================
-            FOUNDER IMAGE 1
-            ======================================================== */}
-
+        {/* FOUNDER IMAGE 1 */}
         <div className="relative w-full px-4 pb-4">
-          <div className="relative aspect-[4/5] w-full overflow-hidden">
+          <div
+            ref={mobileImage1}
+            className="relative aspect-[4/5] w-full overflow-hidden"
+          >
             <Image
               src={leftImage}
               alt=""
@@ -178,12 +209,12 @@ export default function AboutHero() {
           </div>
         </div>
 
-        {/* ========================================================
-            FOUNDER IMAGE 2
-            ======================================================== */}
-
+        {/* FOUNDER IMAGE 2 */}
         <div className="relative w-full px-4 pb-12">
-          <div className="relative aspect-[4/5] w-full overflow-hidden">
+          <div
+            ref={mobileImage2}
+            className="relative aspect-[4/5] w-full overflow-hidden"
+          >
             <Image
               src={rightImage}
               alt=""

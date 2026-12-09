@@ -267,23 +267,35 @@ export default function FeaturedProjects() {
   >
     <span>View Project</span>
 
-    <span
-      className="
-        flex
-        h-6
-        w-6
-        items-center
-        justify-center
-        rounded-full
-        bg-black
-        text-white
-        transition-transform
-        duration-500
-        group-hover:translate-x-1
-      "
-    >
-      ↗
-    </span>
+   <span
+  className="
+    flex
+    h-6
+    w-6
+    items-center
+    justify-center
+    rounded-full
+    bg-black
+    text-white
+    transition-transform
+    duration-500
+    group-hover:translate-x-1
+  "
+>
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M7 17L17 7" />
+    <path d="M7 7h10v10" />
+  </svg>
+</span>
   </Link>
 </div>
 

@@ -225,7 +225,8 @@ useLayoutEffect(() => {
       {/* BACK TO PROJECTS */}
 
       <Link
-        href="/projects"
+  href={`/projects${typeof window !== "undefined" && document.referrer.includes("/projects") ? new URL(document.referrer).search : ""}`}
+
         className="
           fixed left-4 top-20 z-[100]
           inline-flex items-center gap-3
@@ -586,11 +587,11 @@ useLayoutEffect(() => {
         {/* 06 — EXECUTION (NORMAL PROJECTS ONLY) */}
 
         {!isCombined && (
-          <section className="relative min-h-[420px] w-full bg-[#242323] md:min-h-[500px] lg:min-h-[460px]">
-            <div className="mx-auto grid min-h-[420px] max-w-[1920px] grid-cols-1 md:min-h-[500px] lg:min-h-[460px] lg:grid-cols-2">
+          <section className="relative min-h-[340px] w-full bg-[#242323] md:min-h-[380px] lg:min-h-[320px]">
+            <div className="mx-auto grid min-h-[340px] max-w-[1920px] grid-cols-1 md:min-h-[380px] lg:min-h-[320px] lg:grid-cols-2">
               <div />
 
-              <div className="flex flex-col justify-center px-5 py-14 sm:px-8 sm:py-16 md:px-10 md:py-20 lg:px-16 lg:py-12 xl:px-24">
+              <div className="flex flex-col justify-center px-5 py-12 sm:px-8 sm:py-14 md:px-10 md:py-16 lg:px-16 lg:py-8 xl:px-24">
                 <p className="mb-6 text-[9px] uppercase tracking-[0.4em] text-white/40">
                   03 — Execution
                 </p>
@@ -766,13 +767,7 @@ useLayoutEffect(() => {
             </p>
           </div>
 
-          <div className="absolute right-6 top-10 flex items-center gap-3 sm:right-10 lg:right-16">
-            <span className="h-px w-8 bg-white/30" />
-
-            <span className="text-[8px] uppercase tracking-[0.35em] text-white/45">
-              New Project
-            </span>
-          </div>
+          
 
           <div className="relative z-10 flex min-h-[560px] flex-col items-center justify-center px-5 text-center md:min-h-[620px] lg:min-h-[680px]">
             <p className="mb-7 text-[9px] uppercase tracking-[0.4em] text-white/45">
@@ -790,9 +785,21 @@ useLayoutEffect(() => {
                 Start Project
               </span>
 
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-black transition-all duration-500 group-hover:translate-x-1 group-hover:bg-black group-hover:text-white">
-                ↗
-              </span>
+             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-black transition-all duration-500 group-hover:translate-x-1 group-hover:bg-black group-hover:text-white">
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M7 17L17 7" />
+    <path d="M7 7h10v10" />
+  </svg>
+</span>
             </div>
           </div>
 
