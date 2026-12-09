@@ -743,6 +743,10 @@ export default function ServicePage() {
           </div>
         </div>
       )}
+
+      {/* 12 — FOOTER */}
+      
+              <Footer />
     </main>
   );
 }
