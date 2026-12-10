@@ -30,7 +30,10 @@ export default function ProjectsGrid({
                 key={project.slug}
                 className={visible ? "block" : "hidden"}
               >
-                <ProjectCard project={project} />
+                <ProjectCard
+                  project={project}
+                  activeFilter={activeFilter}
+                />
               </div>
             );
           })}

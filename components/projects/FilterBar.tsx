@@ -3,7 +3,7 @@
 
 interface FilterBarProps {
   activeFilter: string;
-  setActiveFilter: React.Dispatch<React.SetStateAction<string>>;
+  setActiveFilter: (filter: string) => void;
 }
 
 const filters = [

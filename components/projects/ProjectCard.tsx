@@ -7,17 +7,32 @@ import { Project } from "@/app/projects/projects";
 
 interface ProjectCardProps {
   project: Project;
+  activeFilter: string;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
-  return (
-   
-<Link
-  href={`/projects/${project.slug}`}
-  scroll={true}
-  className={styles.card}
->
+const STORAGE_KEY = "projectsReturnState";
 
+export default function ProjectCard({
+  project,
+  activeFilter,
+}: ProjectCardProps) {
+  const handleClick = () => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        filter: activeFilter,
+        scrollY: window.scrollY,
+      })
+    );
+  };
+
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      scroll={true}
+      onClick={handleClick}
+      className={styles.card}
+    >
       <Image
         src={project.image}
         alt={project.title}
