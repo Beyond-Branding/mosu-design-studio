@@ -21,6 +21,9 @@ export default function AboutHero() {
   const section = useRef<HTMLElement>(null);
   const title = useRef<HTMLDivElement>(null);
   const paragraph = useRef<HTMLParagraphElement>(null);
+
+  const mobilePin = useRef<HTMLDivElement>(null);
+  const mobileText = useRef<HTMLDivElement>(null);
   const mobileImage1 = useRef<HTMLDivElement>(null);
   const mobileImage2 = useRef<HTMLDivElement>(null);
 
@@ -31,94 +34,122 @@ export default function AboutHero() {
 
     if (!element || !titleElement || !paragraphElement) return;
 
-    const mm = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
 
-    /* ============================================================
-       TABLET + DESKTOP
-       ============================================================ */
+      /* ============================================================
+         TABLET + DESKTOP
+         ============================================================ */
 
-    mm.add("(min-width: 768px)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: element,
-          start: "top top",
-          end: "+=200%",
-          scrub: true,
-          pin: true,
-        },
-      });
-
-      gsap.set(paragraphElement, {
-        opacity: 0,
-        y: 40,
-      });
-
-      tl.to(titleElement, {
-        scale: 0.7,
-        y: -20,
-        ease: "none",
-      });
-
-      tl.to(
-        paragraphElement,
-        {
-          opacity: 1,
-          y: 0,
-          ease: "none",
-        },
-        "-=0.2"
-      );
-
-      return () => {
-        tl.scrollTrigger?.kill();
-        tl.kill();
-      };
-    });
-
-    /* ============================================================
-       MOBILE
-       ============================================================ */
-
-    mm.add("(max-width: 767px)", () => {
-      gsap.set(titleElement, {
-        clearProps: "all",
-      });
-
-      gsap.set(paragraphElement, {
-        opacity: 1,
-        y: 0,
-      });
-
-      const images = [mobileImage1.current, mobileImage2.current];
-
-      images.forEach((image) => {
-        if (!image) return;
-
-        gsap.fromTo(
-          image,
-          {
-            clipPath: "inset(0 0 100% 0)",
-            y: 60,
-            scale: 1.08,
+      mm.add("(min-width: 768px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: element,
+            start: "top top",
+            end: "+=200%",
+            scrub: true,
+            pin: true,
           },
+        });
+
+        gsap.set(paragraphElement, {
+          opacity: 0,
+          y: 40,
+        });
+
+        tl.to(titleElement, {
+          scale: 0.7,
+          y: -20,
+          ease: "none",
+        });
+
+        tl.to(
+          paragraphElement,
           {
-            clipPath: "inset(0 0 0% 0)",
+            opacity: 1,
             y: 0,
-            scale: 1,
-            duration: 1.3,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: image,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
+            ease: "none",
+          },
+          "-=0.2"
         );
+
+        return () => {
+          tl.scrollTrigger?.kill();
+          tl.kill();
+        };
       });
-    });
+
+      /* ============================================================
+         MOBILE ANIMATION
+         ============================================================ */
+
+      mm.add("(max-width: 767px)", () => {
+  const pinElement = mobilePin.current;
+  const textElement = mobileText.current;
+  const image1 = mobileImage1.current;
+  const image2 = mobileImage2.current;
+
+  if (!pinElement || !textElement || !image1 || !image2) return;
+
+  gsap.set(textElement, {
+    y: 0,
+  });
+
+  gsap.set([image1, image2], {
+    y: "100vh",
+    autoAlpha: 1,
+  });
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: element,
+      start: "top top",
+      end: "+=2400",
+      scrub: 0.6,
+      pin: pinElement,
+      pinSpacing: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  });
+
+  // 1. Move the text upwards
+  tl.to(textElement, {
+    y: "-65vh",
+    duration: 1,
+    ease: "power2.inOut",
+  });
+
+  // 2. First image enters
+  tl.to(image1, {
+    y: 0,
+    duration: 1,
+    ease: "power2.out",
+  });
+
+  // 3. Move the first image upwards to make room
+  tl.to(image1, {
+    y: "-100%",
+    duration: 0.8,
+    ease: "power2.inOut",
+  });
+
+  // 4. Second image enters
+  tl.to(image2, {
+    y: 0,
+    duration: 1,
+    ease: "power2.out",
+  });
+
+  return () => {
+    tl.scrollTrigger?.kill();
+    tl.kill();
+  };
+});
+    }, element);
 
     return () => {
-      mm.revert();
+      ctx.revert();
     };
   }, []);
 
@@ -137,95 +168,78 @@ export default function AboutHero() {
           ============================================================ */}
 
       <div className="block md:hidden">
-        {/* Text section */}
-        <div
-          className="
-            flex
-            min-h-[75vh]
-            flex-col
-            items-center
-            justify-center
-            px-7
-            py-20
-            text-center
-          "
-        >
-          {/* Title */}
-          <div ref={title}>
-            <h2
-              className="
-                font-black
-                uppercase
-                leading-[0.9]
-                tracking-[-0.04em]
-                text-[52px]
-              "
-            >
-              WE'RE
-            </h2>
+  <div
+    ref={mobilePin}
+    className="relative min-h-screen overflow-hidden"
+  >
+    {/* Text */}
+    <div
+      ref={mobileText}
+      className="
+        absolute
+        inset-0
+        z-20
+        flex
+        min-h-screen
+        flex-col
+        items-center
+        justify-center
+        px-7
+        text-center
+      "
+    >
+      <div ref={title}>
+        <h2 className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[52px]">
+          WE'RE
+        </h2>
 
-            <h1
-              className="
-                font-black
-                uppercase
-                leading-[0.88]
-                tracking-[-0.05em]
-                text-[68px]
-              "
-            >
-              MOSU
-            </h1>
-          </div>
-
-          {/* Description */}
-          <p
-            ref={paragraph}
-            className="
-              mt-8
-              max-w-[330px]
-              text-[13px]
-              leading-[1.6]
-              text-neutral-300
-            "
-          >
-            {description}
-          </p>
-        </div>
-
-        {/* FOUNDER IMAGE 1 */}
-        <div className="relative w-full px-4 pb-4">
-          <div
-            ref={mobileImage1}
-            className="relative aspect-[4/5] w-full overflow-hidden"
-          >
-            <Image
-              src={leftImage}
-              alt=""
-              fill
-              priority
-              className="object-cover"
-              sizes="calc(100vw - 32px)"
-            />
-          </div>
-        </div>
-
-        {/* FOUNDER IMAGE 2 */}
-        <div className="relative w-full px-4 pb-12">
-          <div
-            ref={mobileImage2}
-            className="relative aspect-[4/5] w-full overflow-hidden"
-          >
-            <Image
-              src={rightImage}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="calc(100vw - 32px)"
-            />
-          </div>
-        </div>
+        <h1 className="font-black uppercase leading-[0.88] tracking-[-0.05em] text-[68px]">
+          MOSU
+        </h1>
       </div>
 
+      <p
+        ref={paragraph}
+        className="mt-8 max-w-[330px] text-[13px] leading-[1.6] text-neutral-300"
+      >
+        {description}
+      </p>
+    </div>
+
+    {/* Founder Image 1 */}
+    <div className="absolute inset-0 z-10 flex items-center px-4">
+      <div
+        ref={mobileImage1}
+        className="relative aspect-[4/5] w-full overflow-hidden"
+      >
+        <Image
+          src={leftImage}
+          alt=""
+          fill
+          priority
+          className="object-cover"
+          sizes="calc(100vw - 32px)"
+        />
+      </div>
+    </div>
+
+    {/* Founder Image 2 */}
+    <div className="absolute inset-0 z-10 flex items-center px-4">
+      <div
+        ref={mobileImage2}
+        className="relative aspect-[4/5] w-full overflow-hidden"
+      >
+        <Image
+          src={rightImage}
+          alt=""
+          fill
+          className="object-cover"
+          sizes="calc(100vw - 32px)"
+        />
+      </div>
+    </div>
+  </div>
+</div>
       {/* ============================================================
           TABLET + DESKTOP
           ============================================================ */}
