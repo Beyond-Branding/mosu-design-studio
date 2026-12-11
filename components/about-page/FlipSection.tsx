@@ -153,16 +153,22 @@ export default function FlipSection() {
 />
 
           {/* Content */}
-          <div
+         <div
             className="
-              absolute
-              inset-0
-              flex
-              flex-col
-              justify-end
-              p-10
-              text-white
-            "
+  absolute
+  inset-0
+  z-20
+  flex
+  flex-col
+  justify-end
+  p-6
+  pb-14
+  sm:p-8
+  sm:pb-8
+  lg:p-10
+  lg:pb-10
+  text-white
+"
           >
             {/* Label */}
             <p
@@ -178,14 +184,17 @@ export default function FlipSection() {
             </p>
 
             {/* Heading */}
-            <h2
-              className="
-                font-black
-                uppercase
-                leading-none
-                text-7xl
-                text-white
-              "
+             <h2
+  className="
+    font-black
+    uppercase
+    leading-none
+    text-white
+    text-4xl
+    sm:text-6xl
+    lg:text-7xl
+  "
+
             >
               Bespoke
               <br />
@@ -193,15 +202,17 @@ export default function FlipSection() {
             </h2>
 
             {/* Description */}
-            <p
-              className="
-                mt-6
-                max-w-md
-                text-base
-                leading-relaxed
-                text-white/75
-              "
-            >
+           <p
+  className="
+    mt-4
+    max-w-md
+    text-xs
+    sm:mt-6
+    sm:text-base
+    leading-relaxed
+    text-white/75
+  "
+>
               Every piece is conceived for a specific space, story and
               purpose. From art installations and mirrors to lighting,
               furniture and sculptural elements, nothing feels generic or
