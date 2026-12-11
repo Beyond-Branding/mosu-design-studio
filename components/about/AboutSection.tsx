@@ -74,15 +74,15 @@ export default function AboutSection() {
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "+=2600",
-            scrub: 0.6,
-            pin: section,
-            pinSpacing: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
+  trigger: section,
+  start: "top top",
+  end: "+=2600",
+  scrub: 0.6,
+  pin: true,
+  pinSpacing: true,
+  anticipatePin: 1,
+  invalidateOnRefresh: true,
+},
         });
 
         // 1. Image shrinks
@@ -250,8 +250,9 @@ export default function AboutSection() {
         w-full
         overflow-hidden
         bg-[#242323]
-        min-h-screen
-        md:h-screen
+        h-screen
+min-h-screen
+md:h-screen
         md:min-h-[650px]
       "
     >
