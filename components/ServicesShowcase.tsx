@@ -80,6 +80,15 @@ export default function ServicesShowcase() {
           0
         );
 
+
+// 2. Services move into view
+tl.to(".services-wrapper", {
+    y: 0,
+    duration: 0.5,
+    ease: "power2.out",
+});
+
+
         items.forEach((item, index) => {
           tl.to(
             item,
