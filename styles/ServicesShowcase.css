@@ -159,6 +159,7 @@
 }
 
 
+
 /* =========================
    MOBILE
 ========================= */
@@ -179,52 +180,63 @@
         overflow: hidden;
     }
 
-    @media (max-width: 767px) {
-   .hero-words {
-    gap: 12px;
-}
-}
+    /* WE DO HEADING */
+    .hero-words {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding-top: 8vh;
+        z-index: 2;
+    }
 
     .we,
     .do {
-        font-size: 18vw;
+        font-size: clamp(4rem, 18vw, 6rem);
+        line-height: 0.9;
     }
 
+    /* SERVICES WRAPPER */
     .services-wrapper {
         position: absolute;
-        top: 55%;
+        top: 58%;
         left: 50%;
         width: 92vw;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
         transform: translate(-50%, -50%);
+
+        padding-top: 0;
+        z-index: 5;
     }
 
+    /* SERVICES LIST */
+    .services-list {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 0;
+    }
+
+    /* SERVICE ITEMS */
     .service-item {
-        font-size: clamp(1.35rem, 6vw, 2rem);
-        margin: 4px 0;
+        font-size: clamp(1.3rem, 5.8vw, 2rem);
+        line-height: 1.05;
+        margin: 3px 0;
+        letter-spacing: 0.01em;
     }
 
+    /* VIEW ALL BUTTON */
     .services-button {
-        margin-top: 24px;
+        margin-top: 18px;
+        padding: 10px 22px;
+        font-size: 0.85rem;
     }
-}
-/* MOBILE SPACING */
-@media (max-width: 767px) {
-  .services-wrapper {
-    justify-content: flex-start;
-    padding-top: 52vh;
-  }
-
-  .services-list {
-    gap: 10px;
-  }
-
-  .services-button {
-    margin-top: 22px;
-  }
-
-  .we,
-  .do {
-    font-size: clamp(4rem, 18vw, 6rem);
-  }
 }
 
