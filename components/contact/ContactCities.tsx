@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -24,13 +23,13 @@ export default function ContactCities() {
                 onMouseLeave={() => setHovered(null)}
                 onClick={() => setSelectedCity(city)}
                 className="
+                  cursor-pointer
                   border-b
                   border-white/20
                   py-5
                   transition-colors
                   duration-300
                   md:py-7
-                  cursor-pointer
                 "
               >
                 <div className="text-center">
@@ -49,6 +48,7 @@ export default function ContactCities() {
                           ? "text-white"
                           : "text-white/25"
                       }
+                      max-md:!text-white
                       text-3xl
                       sm:text-4xl
                       md:text-5xl
@@ -64,16 +64,14 @@ export default function ContactCities() {
                       overflow-hidden
                       transition-all
                       duration-500
-
-                      max-md:mt-4
-                      max-md:max-h-40
-                      max-md:opacity-100
-
                       ${
                         isActive
                           ? "mt-4 max-h-40 opacity-100"
                           : "max-h-0 opacity-0"
                       }
+                      max-md:!mt-4
+                      max-md:!max-h-40
+                      max-md:!opacity-100
                     `}
                   >
                     <div className="space-y-2">

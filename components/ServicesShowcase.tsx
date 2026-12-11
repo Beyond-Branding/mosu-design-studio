@@ -112,6 +112,7 @@ export default function ServicesShowcase() {
       });
 
  
+
 // =========================
 // MOBILE ANIMATION
 // =========================
@@ -130,20 +131,20 @@ mm.add("(max-width: 767px)", () => {
 
   gsap.set(items, {
     autoAlpha: 0,
-    y: 20,
+    y: 15,
   });
 
   gsap.set(".services-button", {
     autoAlpha: 0,
-    y: 20,
+    y: 15,
   });
 
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: element,
       start: "top top",
-      end: `+=${Math.max(1600, items.length * 240 + 600)}`,
-      scrub: 0.6,
+      end: `+=${Math.max(1000, items.length * 150 + 350)}`,
+      scrub: 0.5,
       pin: pinElement,
       pinSpacing: true,
       anticipatePin: 1,
@@ -154,32 +155,32 @@ mm.add("(max-width: 767px)", () => {
   // 1. WE DO moves upwards
   tl.to(".hero-words", {
     y: "-35vh",
-    duration: 0.9,
+    duration: 0.7,
     ease: "power2.inOut",
   });
 
-  // 2. Products move into view
+  // 2. Services move into view
   tl.to(".services-wrapper", {
     y: 0,
-    duration: 0.6,
+    duration: 0.5,
     ease: "power2.out",
   });
 
-  // 3. Products appear one by one
+  // 3. Services appear faster, one by one
   items.forEach((item) => {
     tl.to(item, {
       autoAlpha: 1,
       y: 0,
-      duration: 0.35,
+      duration: 0.25,
       ease: "power2.out",
     });
   });
 
-  // 4. View all button appears last
+  // 4. View All Products appears
   tl.to(".services-button", {
     autoAlpha: 1,
     y: 0,
-    duration: 0.4,
+    duration: 0.3,
     ease: "power2.out",
   });
 
@@ -188,6 +189,7 @@ mm.add("(max-width: 767px)", () => {
     tl.kill();
   };
 });
+
 
     }, element);
 

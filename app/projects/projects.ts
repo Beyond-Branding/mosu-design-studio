@@ -57,7 +57,7 @@ export const projects: Project[] = [
     slug: "taj-gateway-palolem",
 
     category: "HOSPITALITY",
-    location: "GOA, INDIA",
+    location: "GOA , INDIA",
     status: "COMPLETED",
     type: "HOSPITALITY",
     designStyle: "Coastal Contemporary",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
     slug: "my-home-tirumala",
 
     category: "HOSPITALITY",
-    location: "ANDHRA PRADESH, INDIA",
+    location: "ANDHRA PRADESH , INDIA",
     status: "COMPLETED",
     type: "HOSPITALITY",
     designStyle: "Traditional Contemporary",
@@ -298,7 +298,7 @@ export const projects: Project[] = [
     slug: "76-hazra",
 
     category: "RESIDENCIES",
-    location: "KOLKATA, INDIA",
+    location: "KOLKATA , INDIA",
     status: "COMPLETED",
     type: "RESIDENCE",
     designStyle: "Contemporary Eclectic",
@@ -379,7 +379,7 @@ export const projects: Project[] = [
     slug: "guntur-project",
 
     category: "RESIDENCIES",
-    location: "ANDHRA PRADESH, INDIA",
+    location: "ANDHRA PRADESH , INDIA",
     status: "COMPLETED",
     type: "RESIDENCE",
     designStyle: "Eclectic Contemporary",
@@ -451,7 +451,7 @@ export const projects: Project[] = [
     slug: "coimbatore-mansion",
 
     category: "RESIDENCIES",
-    location: "TAMIL NADU, INDIA",
+    location: "TAMIL NADU , INDIA",
     status: "COMPLETED",
     type: "RESIDENCE",
     designStyle: "Venetian Luxury",
@@ -531,7 +531,7 @@ export const projects: Project[] = [
     slug: "biyanies-residence",
 
     category: "RESIDENCIES",
-    location: "MUMBAI, INDIA",
+    location: "MUMBAI , INDIA",
     status: "COMPLETED",
     type: "RESIDENCE",
     designStyle: "Contemporary Art",
@@ -593,7 +593,7 @@ export const projects: Project[] = [
     slug: "salem-bungalow",
 
     category: "RESIDENCIES",
-    location: "TAMIL NADU, INDIA",
+    location: "TAMIL NADU , INDIA",
     status: "COMPLETED",
     type: "RESIDENCE",
     designStyle: "Organic Contemporary",
@@ -660,7 +660,7 @@ export const projects: Project[] = [
   slug: "hyderabad-residence",
 
   category: "RESIDENCIES",
-  location: "HYDERABAD, INDIA",
+  location: "HYDERABAD , INDIA",
   status: "COMPLETED",
   type: "RESIDENCE",
   designStyle: "Traditional Contemporary",
@@ -717,7 +717,7 @@ export const projects: Project[] = [
   slug: "tvs-bangalore",
 
   category: "INSTITUTIONS",
-  location: "KARNATAKA, INDIA",
+  location: "KARNATAKA , INDIA",
   status: "COMPLETED",
   type: "INSTITUTION",
   designStyle: "Contemporary",
@@ -760,7 +760,7 @@ export const projects: Project[] = [
   slug: "trishvam-tgi-goa-bangalore-pub",
 
   category: "HOSPITALITY",
-  location: "GOA & BANGALORE, INDIA",
+  location: "GOA & BANGALORE , INDIA",
   status: "COMPLETED",
   type: "HOSPITALITY",
   designStyle: "Contemporary",
@@ -802,7 +802,7 @@ export const projects: Project[] = [
   slug: "nagpur-kolkata-residences",
 
   category: "RESIDENCIES",
-  location: "NAGPUR & KOLKATA, INDIA",
+  location: "NAGPUR & KOLKATA , INDIA",
   status: "COMPLETED",
   type: "RESIDENCE",
   designStyle: "Contemporary",
@@ -844,7 +844,7 @@ export const projects: Project[] = [
   slug: "aspee-monument-sankar-eye-hospital",
 
   category: "INSTITUTIONS",
-  location: "MUMBAI,VARANASI",
+  location: "MUMBAI ,VARANASI",
   status: "COMPLETED",
   type: "INSTITUTIONS",
   designStyle: "Contemporary",
@@ -881,7 +881,7 @@ export const projects: Project[] = [
   title: "HYDERABAD NCC HARSHA & LUMBINI ELYSEE",
   slug: "hyderabad-ncc-harsha-lumbini-elysee",
   category: "RESIDENCIES",
-  location: "HYDERABAD, INDIA",
+  location: "HYDERABAD , INDIA",
   status: "COMPLETED",
   type: "RESIDENCE",
   designStyle: "Traditional Contemporary",
