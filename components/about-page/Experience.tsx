@@ -80,23 +80,36 @@ export default function Experience() {
             className="object-cover"
           />
 
-          {/* DARK OVERLAY */}
-          <div className="absolute inset-0 bg-black/55" />
+          {/* TEXT BACKGROUND GRADIENT */}
+<div
+  className="
+    absolute
+    inset-0
+    z-10
+    bg-gradient-to-t
+    from-black/80
+    via-black/20
+    to-transparent
+  "
+/>
 
           {/* CONTENT */}
           <div
             className="
-              absolute
-              inset-0
-              z-20
-              flex
-              flex-col
-              justify-end
-              p-6
-              sm:p-8
-              lg:p-10
-              text-white
-            "
+  absolute
+  inset-0
+  z-20
+  flex
+  flex-col
+  justify-end
+  p-6
+  pb-14
+  sm:p-8
+  sm:pb-8
+  lg:p-10
+  lg:pb-10
+  text-white
+"
           >
             {/* LABEL */}
             <p
@@ -114,15 +127,16 @@ export default function Experience() {
 
             {/* HEADING */}
             <h2
-              className="
-                font-black
-                uppercase
-                leading-none
-                text-white
-                text-5xl
-                sm:text-6xl
-                lg:text-7xl
-              "
+  className="
+    font-black
+    uppercase
+    leading-none
+    text-white
+    text-4xl
+    sm:text-6xl
+    lg:text-7xl
+  "
+
             >
               {item.title}
               <br />
@@ -130,16 +144,17 @@ export default function Experience() {
             </h2>
 
             {/* DESCRIPTION */}
-            <p
-              className="
-                mt-6
-                max-w-md
-                text-sm
-                sm:text-base
-                leading-relaxed
-                text-white/75
-              "
-            >
+           <p
+  className="
+    mt-4
+    max-w-md
+    text-xs
+    sm:mt-6
+    sm:text-base
+    leading-relaxed
+    text-white/75
+  "
+>
               {item.description}
             </p>
           </div>

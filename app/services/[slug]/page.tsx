@@ -149,16 +149,23 @@ export default function ServicePage() {
       ref={pageRef}
       className="min-h-screen overflow-hidden bg-[#242323] text-[#e9e9e7]"
     >
-      <Navbar />
+     <Navbar
+  backLink={{
+    href: "/services",
+    label: "Back to Products",
+  }}
+/>
+
 
 <Link
   href="/services"
   className="
+    hidden
+    lg:inline-flex
     fixed
     left-6
     top-24
     z-[100]
-    inline-flex
     items-center
     gap-3
     rounded-full
@@ -187,6 +194,7 @@ export default function ServicePage() {
   <ArrowLeft className="h-3.5 w-3.5" />
   <span>Back to Products</span>
 </Link>
+
 
       {/* =====================================================
           HERO

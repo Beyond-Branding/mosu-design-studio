@@ -220,29 +220,53 @@ useLayoutEffect(() => {
 
   return (
     <>
-      <Navbar />
+     <Navbar
+  backLink={{
+    href: "/projects",
+    label: "Back to Projects",
+  }}
+/>
 
       {/* BACK TO PROJECTS */}
 
-      <Link
+      
+<Link
   href={`/projects${typeof window !== "undefined" && document.referrer.includes("/projects") ? new URL(document.referrer).search : ""}`}
+  className="
+    hidden
+    lg:inline-flex
+    fixed
+    left-4
+    top-20
+    z-[100]
+    items-center
+    gap-3
+    rounded-full
+    border
+    border-white/25
+    bg-[#242323]/70
+    px-5
+    py-3
+    text-[9px]
+    uppercase
+    tracking-[0.25em]
+    text-white/80
+    backdrop-blur-md
+    transition-all
+    duration-500
+    hover:-translate-x-1
+    hover:border-white/60
+    hover:bg-white
+    hover:text-black
+    sm:left-6
+    md:left-8
+    lg:left-16
+  "
+>
+  <span className="text-sm leading-none">←</span>
+  <span>Back To Projects</span>
+</Link>
 
-        className="
-          fixed left-4 top-20 z-[100]
-          inline-flex items-center gap-3
-          rounded-full border border-white/25
-          bg-[#242323]/70 px-5 py-3
-          text-[9px] uppercase tracking-[0.25em]
-          text-white/80 backdrop-blur-md
-          transition-all duration-500
-          hover:-translate-x-1 hover:border-white/60
-          hover:bg-white hover:text-black
-          sm:left-6 md:left-8 lg:left-16
-        "
-      >
-        <span className="text-sm leading-none">←</span>
-        <span>Back To Projects</span>
-      </Link>
 
       <main className="bg-[#242323] text-white">
 

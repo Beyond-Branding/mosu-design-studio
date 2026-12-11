@@ -28,7 +28,7 @@ export default function FlipSection() {
         gsap.set(card, {
           rotateY: -25,
           rotateX: 8,
-          scale: 0.6,
+          scale: 0.85,
           y: 150,
           transformPerspective: 1500,
           transformOrigin: "center center",
@@ -131,25 +131,26 @@ export default function FlipSection() {
           "
         >
           <Image
-            src="https://res.cloudinary.com/i1hfhoaw/image/upload/v1793383533/bespoke_by_nature.png"
-            alt="Bespoke by Nature"
-            fill
-            priority
-            sizes="(min-width: 1280px) 560px, 500px"
-            className="object-cover"
-          />
+  src="https://res.cloudinary.com/i1hfhoaw/image/upload/v1793383533/bespoke_by_nature.png"
+  alt="Bespoke by Nature"
+  fill
+  priority
+  quality={100}
+  sizes="100vw"
+  className="object-cover"
+/>
 
-          {/* Overlay */}
-          <div
-            className="
-              absolute
-              inset-0
-              bg-gradient-to-t
-              from-black/90
-              via-black/45
-              to-black/10
-            "
-          />
+          {/* TEXT BACKGROUND GRADIENT */}
+<div
+  className="
+    absolute
+    inset-0
+    bg-gradient-to-t
+    from-black/85
+    via-black/25
+    to-transparent
+  "
+/>
 
           {/* Content */}
           <div
@@ -225,13 +226,14 @@ export default function FlipSection() {
       >
         {/* Image */}
         <Image
-          src="https://res.cloudinary.com/i1hfhoaw/image/upload/v1793383533/bespoke_by_nature.png"
-          alt="Bespoke by Nature"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+  src="https://res.cloudinary.com/i1hfhoaw/image/upload/v1793383533/bespoke_by_nature.png"
+  alt="Bespoke by Nature"
+  fill
+  priority
+  quality={100}
+  sizes="100vw"
+  className="object-cover"
+/>
 
         {/* Dark Overlay */}
         <div
