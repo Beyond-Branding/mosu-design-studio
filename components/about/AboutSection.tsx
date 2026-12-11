@@ -13,6 +13,7 @@ export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+
   const founderRef = useRef<HTMLDivElement>(null);
   const directorRef = useRef<HTMLDivElement>(null);
 
@@ -28,105 +29,65 @@ export default function AboutSection() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
+      // =====================================================
       // MOBILE ANIMATION
+      // IMAGE FIRST, THEN FOUNDER AND DIRECTOR
+      // DESCRIPTION HAS NO ANIMATION
+      // =====================================================
+
       mm.add("(max-width: 767px)", () => {
-        const textElements =
-          gsap.utils.toArray<HTMLElement>(".about-reveal");
-
-        gsap.set(section, {
-          height: "100svh",
-          minHeight: 0,
-        });
-
+        // Initial image state
         gsap.set(image, {
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100svh",
-          zIndex: 40,
+          opacity: 0,
+          y: 40,
         });
 
+        // Initial names state
         gsap.set([founder, director], {
-          autoAlpha: 0,
+          opacity: 0,
           y: 20,
         });
 
+        // Keep description completely static
         gsap.set(panel, {
-          position: "absolute",
-          left: 0,
-          bottom: 0,
-          width: "100%",
-          height: "58svh",
-          minHeight: 0,
-          yPercent: 100,
-          zIndex: 50,
-          overflowY: "auto",
-          overflowX: "hidden",
-          overscrollBehavior: "contain",
-          WebkitOverflowScrolling: "touch",
-        });
-
-        gsap.set(textElements, {
-          autoAlpha: 0,
-          y: 20,
+          clearProps: "all",
         });
 
         const tl = gsap.timeline({
           scrollTrigger: {
-  trigger: section,
-  start: "top top",
-  end: "+=2600",
-  scrub: 0.6,
-  pin: true,
-  pinSpacing: true,
-  anticipatePin: 1,
-  invalidateOnRefresh: true,
-},
+            trigger: section,
+            start: "top top",
+            end: "+=1200",
+            scrub: 0.6,
+            pin: image,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
         });
 
-        // 1. Image shrinks
+        // 1. IMAGE APPEARS
         tl.to(image, {
-          height: "42svh",
+          opacity: 1,
+          y: 0,
           duration: 1.2,
-          ease: "power2.inOut",
+          ease: "power2.out",
         });
 
-        // 2. Founder appears
+        // 2. FOUNDER NAME APPEARS
         tl.to(founder, {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
-          duration: 0.5,
+          duration: 0.8,
           ease: "power2.out",
         });
 
-        // 3. Director appears
+        // 3. DIRECTOR NAME APPEARS
         tl.to(director, {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
-          duration: 0.5,
+          duration: 0.8,
           ease: "power2.out",
-        });
-
-        // 4. About panel slides up
-        tl.to(panel, {
-          yPercent: 0,
-          duration: 1,
-          ease: "power2.out",
-        });
-
-        // 5. Content appears sequentially
-        textElements.forEach((item) => {
-          tl.to(item, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.5,
-            ease: "power2.out",
-          });
-        });
-
-        requestAnimationFrame(() => {
-          ScrollTrigger.refresh();
         });
 
         return () => {
@@ -135,7 +96,11 @@ export default function AboutSection() {
         };
       });
 
-      // TABLET + DESKTOP — UNCHANGED
+      // =====================================================
+      // DESKTOP
+      // ORIGINAL GSAP ANIMATION - UNCHANGED
+      // =====================================================
+
       mm.add("(min-width: 768px)", () => {
         const textElements =
           gsap.utils.toArray<HTMLElement>(".about-reveal");
@@ -172,6 +137,7 @@ export default function AboutSection() {
           },
         });
 
+        // 1. About text appears
         tl.to(textElements, {
           opacity: 1,
           y: 0,
@@ -180,10 +146,12 @@ export default function AboutSection() {
           ease: "power2.out",
         });
 
+        // 2. Hold
         tl.to({}, {
           duration: 2,
         });
 
+        // 3. Image expands
         tl.to(
           image,
           {
@@ -194,6 +162,7 @@ export default function AboutSection() {
           "<"
         );
 
+        // 4. Panel exits
         tl.to(
           panel,
           {
@@ -204,10 +173,12 @@ export default function AboutSection() {
           "<"
         );
 
+        // 5. Small hold
         tl.to({}, {
           duration: 0.5,
         });
 
+        // 6. Founder
         tl.to(founder, {
           opacity: 1,
           y: 0,
@@ -215,6 +186,7 @@ export default function AboutSection() {
           ease: "power3.out",
         });
 
+        // 7. Director
         tl.to(
           director,
           {
@@ -236,10 +208,14 @@ export default function AboutSection() {
         };
       });
 
-      return () => mm.revert();
+      return () => {
+        mm.revert();
+      };
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -250,20 +226,23 @@ export default function AboutSection() {
         w-full
         overflow-hidden
         bg-[#242323]
-        h-screen
-min-h-screen
-md:h-screen
+        min-h-screen
+        md:h-screen
         md:min-h-[650px]
       "
     >
-      {/* IMAGE */}
+      {/* =====================================================
+          IMAGE
+      ===================================================== */}
+
       <div
         ref={imageRef}
         className="
           relative
-          h-screen
+          h-[55vh]
           w-full
           overflow-hidden
+
           md:absolute
           md:inset-y-0
           md:left-0
@@ -282,6 +261,7 @@ md:h-screen
         <div className="absolute inset-0 bg-black/10" />
 
         {/* FOUNDER AND DIRECTOR NAMES */}
+
         <div
           className="
             pointer-events-none
@@ -291,10 +271,13 @@ md:h-screen
             z-50
             px-5
             text-white
+
             sm:bottom-10
             sm:px-8
+
             md:bottom-12
             md:px-10
+
             lg:bottom-16
             lg:px-16
           "
@@ -306,16 +289,20 @@ md:h-screen
               w-full
               flex-col
               gap-5
+
               sm:flex-row
               sm:items-end
               sm:justify-between
               sm:gap-0
             "
           >
+            {/* FOUNDER */}
+
             <div
               ref={founderRef}
               className="
                 text-left
+
                 sm:absolute
                 sm:bottom-0
                 sm:left-0
@@ -328,8 +315,10 @@ md:h-screen
                   uppercase
                   tracking-[0.3em]
                   text-white/80
+
                   sm:text-[9px]
                   sm:tracking-[0.4em]
+
                   lg:text-[11px]
                 "
               >
@@ -343,9 +332,12 @@ md:h-screen
                   font-medium
                   leading-none
                   tracking-tight
+
                   sm:mt-2
                   sm:text-3xl
+
                   md:text-4xl
+
                   lg:text-5xl
                 "
               >
@@ -353,10 +345,13 @@ md:h-screen
               </h2>
             </div>
 
+            {/* DIRECTOR */}
+
             <div
               ref={directorRef}
               className="
                 text-left
+
                 sm:absolute
                 sm:right-0
                 sm:bottom-0
@@ -370,8 +365,10 @@ md:h-screen
                   uppercase
                   tracking-[0.3em]
                   text-white/80
+
                   sm:text-[9px]
                   sm:tracking-[0.4em]
+
                   lg:text-[11px]
                 "
               >
@@ -385,9 +382,12 @@ md:h-screen
                   font-medium
                   leading-none
                   tracking-tight
+
                   sm:mt-2
                   sm:text-3xl
+
                   md:text-4xl
+
                   lg:text-5xl
                 "
               >
@@ -398,7 +398,12 @@ md:h-screen
         </div>
       </div>
 
-      {/* DARK ABOUT PANEL */}
+      {/* =====================================================
+          DESCRIPTION PANEL
+          MOBILE: NORMAL STATIC CONTENT
+          DESKTOP: ORIGINAL ANIMATION
+      ===================================================== */}
+
       <div
         ref={panelRef}
         className="
@@ -410,6 +415,7 @@ md:h-screen
           items-start
           bg-[#242323]
           text-white
+
           md:items-center
           md:absolute
           md:inset-y-0
@@ -422,27 +428,32 @@ md:h-screen
           className="
             w-full
             max-w-[760px]
-            px-5
-            pt-5
-            pb-10
+            px-6
+            py-10
+
             sm:px-10
             sm:py-12
+
             md:px-12
             md:py-0
+
             lg:px-16
+
             xl:px-24
           "
         >
           <p
             className="
               about-reveal
-              mb-3
+              mb-5
               text-[9px]
               uppercase
               tracking-[0.35em]
               text-white/50
+
               sm:mb-7
               sm:text-[10px]
+
               lg:text-[11px]
               lg:tracking-[0.45em]
             "
@@ -450,22 +461,18 @@ md:h-screen
             ABOUT MOSU
           </p>
 
-          <div
-            className="
-              space-y-3
-              sm:space-y-7
-              lg:space-y-6
-            "
-          >
+          <div className="space-y-7 sm:space-y-7 lg:space-y-6">
             <p
               className="
                 about-reveal
                 max-w-[700px]
-                text-[12px]
+                text-[14px]
                 font-light
-                leading-[1.5]
+                leading-[1.7]
+
                 sm:text-[16px]
                 sm:leading-[1.7]
+
                 lg:text-[18px]
                 lg:leading-[1.8]
               "
@@ -477,11 +484,13 @@ md:h-screen
               className="
                 about-reveal
                 max-w-[700px]
-                text-[12px]
+                text-[14px]
                 font-light
-                leading-[1.5]
+                leading-[1.6]
+
                 sm:text-[16px]
                 sm:leading-[1.7]
+
                 lg:text-[18px]
                 lg:leading-[1.8]
               "
@@ -498,11 +507,13 @@ md:h-screen
               className="
                 about-reveal
                 max-w-[700px]
-                text-[12px]
+                text-[14px]
                 font-light
-                leading-[1.5]
+                leading-[1.6]
+
                 sm:text-[16px]
                 sm:leading-[1.7]
+
                 lg:text-[18px]
                 lg:leading-[1.8]
               "
@@ -513,8 +524,9 @@ md:h-screen
               of the studio.
             </p>
 
-            {/* DISCOVER MORE BUTTON */}
-            <div className="about-reveal pt-1 pb-4 sm:pt-5 sm:pb-0">
+            {/* BUTTON */}
+
+            <div className="about-reveal pt-2 sm:pt-5">
               <Link
                 href="/about"
                 className="
@@ -534,10 +546,12 @@ md:h-screen
                   duration-500
                   hover:bg-white
                   hover:text-black
+
                   sm:gap-3
                   sm:px-7
                   sm:py-3.5
                   sm:text-[10px]
+
                   lg:px-8
                   lg:py-4
                   lg:text-[11px]
@@ -545,13 +559,7 @@ md:h-screen
               >
                 DISCOVER MORE
 
-                <span
-                  className="
-                    transition-transform
-                    duration-500
-                    group-hover:translate-x-1
-                  "
-                >
+                <span className="transition-transform duration-500 group-hover:translate-x-1">
                   →
                 </span>
               </Link>
