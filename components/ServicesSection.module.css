@@ -84,3 +84,24 @@
   background: #ffffff;
   color: #171717;
 }
+
+/* MOBILE SPACING */
+@media (max-width: 767px) {
+  .services-wrapper {
+    justify-content: flex-start;
+    padding-top: 52vh;
+  }
+
+  .services-list {
+    gap: 10px;
+  }
+
+  .services-button {
+    margin-top: 22px;
+  }
+
+  .we,
+  .do {
+    font-size: clamp(4rem, 18vw, 6rem);
+  }
+}
