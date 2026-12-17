@@ -44,9 +44,9 @@ export default function AboutSection() {
 
         // Initial names state
         gsap.set([founder, director], {
-          opacity: 0,
-          y: 20,
-        });
+  opacity: 0,
+  y: 0,
+});
 
         // Keep description completely static
         gsap.set(panel, {
@@ -115,15 +115,15 @@ export default function AboutSection() {
           xPercent: 0,
         });
 
-        gsap.set(textElements, {
-          opacity: 0,
-          y: 30,
-        });
+       gsap.set(textElements, {
+  opacity: 0,
+  y: 0,
+});
 
-        gsap.set([founder, director], {
-          opacity: 0,
-          y: 25,
-        });
+       gsap.set([founder, director], {
+  opacity: 0,
+  y: 0,
+});
 
         const tl = gsap.timeline({
           scrollTrigger: {
