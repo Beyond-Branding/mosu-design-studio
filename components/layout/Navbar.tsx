@@ -1,7 +1,9 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Menu, X, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 
@@ -37,14 +39,23 @@ interface NavbarProps {
 
 export default function Navbar({ backLink }: NavbarProps) {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "auto";
+    document.body.style.overflow = open ? "hidden" : "";
 
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
     };
   }, [open]);
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      router.back();
+    } else if (backLink) {
+      router.push(backLink.href);
+    }
+  };
 
   return (
     <>
@@ -60,42 +71,41 @@ export default function Navbar({ backLink }: NavbarProps) {
             <NavItem href="/services" text="PRODUCTS" />
           </nav>
 
-          
-{/* MOBILE BACK BUTTON */}
-{backLink && (
-  <Link
-    href={backLink.href}
-    aria-label={backLink.label || "Go back"}
-    className="
-      fixed
-      left-3
-      top-7
-      z-20
-      flex
-      h-10
-      w-10
-      items-center
-      justify-center
-      rounded-full
-      border
-      border-white/25
-      bg-[#242323]/70
-      text-white/80
-      backdrop-blur-md
-      transition-all
-      duration-500
-      hover:-translate-x-1
-      hover:border-white/60
-      hover:bg-white
-      hover:text-black
-      sm:left-6
-      lg:hidden
-    "
-  >
-    <ArrowLeft className="h-5 w-5 shrink-0" />
-  </Link>
-)}
-    
+          {/* MOBILE BACK BUTTON */}
+          {backLink && (
+            <button
+              type="button"
+              onClick={handleBack}
+              aria-label={backLink.label || "Go back"}
+              className="
+                fixed
+                left-3
+                top-7
+                z-20
+                flex
+                h-10
+                w-10
+                items-center
+                justify-center
+                rounded-full
+                border
+                border-white/25
+                bg-[#242323]/70
+                text-white/80
+                backdrop-blur-md
+                transition-all
+                duration-500
+                hover:-translate-x-1
+                hover:border-white/60
+                hover:bg-white
+                hover:text-black
+                sm:left-6
+                lg:hidden
+              "
+            >
+              <ArrowLeft className="h-5 w-5 shrink-0" />
+            </button>
+          )}
 
           {/* CENTER LOGO */}
           <Link
@@ -132,23 +142,22 @@ export default function Navbar({ backLink }: NavbarProps) {
           </nav>
 
           {/* MOBILE MENU BUTTON */}
-          {/* MOBILE MENU BUTTON */}
-<button
-  onClick={() => setOpen(true)}
-  aria-label="Open menu"
-  className="
-    ml-auto
-    flex
-    h-10
-    w-10
-    items-center
-    justify-center
-    text-white
-    lg:hidden
-  "
->
-  <Menu className="h-5 w-5" />
-</button>
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            className="
+              ml-auto
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              text-white
+              lg:hidden
+            "
+          >
+            <Menu className="h-5 w-5" />
+          </button>
         </div>
       </header>
 

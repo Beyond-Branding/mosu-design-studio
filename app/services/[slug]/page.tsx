@@ -3,8 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
-import { useParams } from "next/navigation";
-import {
+import { useParams, useRouter } from "next/navigation";import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -23,6 +22,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function ServicePage() {
   const params = useParams();
   const slug = params.slug as string;
+  const router = useRouter();
 
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -157,8 +157,9 @@ export default function ServicePage() {
 />
 
 
-<Link
-  href="/services"
+<button
+  type="button"
+  onClick={() => router.back()}
   className="
     hidden
     lg:inline-flex
@@ -193,7 +194,7 @@ export default function ServicePage() {
 >
   <ArrowLeft className="h-3.5 w-3.5" />
   <span>Back to Products</span>
-</Link>
+</button>
 
 
       {/* =====================================================

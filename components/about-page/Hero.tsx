@@ -102,9 +102,12 @@ export default function AboutHero() {
           return;
         }
 
+        // Initial text states
+
         gsap.set(title, {
           scale: 1,
           y: 0,
+          opacity: 1,
           transformOrigin: "center center",
         });
 
@@ -113,63 +116,76 @@ export default function AboutHero() {
           y: 30,
         });
 
-        gsap.set([image1, image2], {
-          y: 60,
-          autoAlpha: 0,
-        });
+        // Text animation and pinning
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: element,
+            trigger: pin,
             start: "top top",
-            end: "+=1800",
-scrub: 0.5,
-            pin: pin,
+            end: "+=650",
+            scrub: 0.4,
+            pin: true,
             pinSpacing: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
 
-        // 1. Title moves upwards
+        // Title moves upwards
         tl.to(title, {
           scale: 0.62,
           y: "-10svh",
-          duration: 1.2,
+          duration: 0.6,
           ease: "none",
         });
 
-        // 2. Description appears
-        tl.to(
-          paragraph,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "none",
-          },
-          "-=0.2"
-        );
-
-        // 3. First full-width image
-        tl.to(image1, {
+        // Description appears
+        tl.to(paragraph, {
+          opacity: 1,
           y: 0,
-          autoAlpha: 1,
-          duration: 1.2,
+          duration: 0.5,
           ease: "none",
         });
 
-        // 4. Second full-width image
-        tl.to(image2, {
-          y: 0,
-          autoAlpha: 1,
-          duration: 1.2,
+        // Title and description move out
+        tl.to([title, paragraph], {
+          y: "-100svh",
+          opacity: 0,
+          duration: 0.5,
           ease: "none",
+        });
+
+        // Images reveal separately as the user scrolls
+
+        const imageAnimations = [image1, image2].map((image) => {
+          return gsap.fromTo(
+            image,
+            {
+              y: 50,
+              autoAlpha: 0.7,
+            },
+            {
+              y: 0,
+              autoAlpha: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: image,
+                start: "top 90%",
+                end: "top 45%",
+                scrub: 0.5,
+              },
+            }
+          );
         });
 
         return () => {
           tl.scrollTrigger?.kill();
           tl.kill();
+
+          imageAnimations.forEach((animation) => {
+            animation.scrollTrigger?.kill();
+            animation.kill();
+          });
         };
       });
     }, element);
@@ -189,6 +205,9 @@ scrub: 0.5,
       ========================================= */}
 
       <div className="block md:hidden">
+
+        {/* TITLE + DESCRIPTION */}
+
         <div
           ref={mobilePin}
           className="
@@ -226,15 +245,18 @@ scrub: 0.5,
             >
               WE'RE
             </h2>
-<h1 className="
-  text-[64px]
-  font-black
-  uppercase
-  leading-none
-  tracking-[0.02em]
-">
-  MOSU
-</h1>
+
+            <h1
+              className="
+                text-[64px]
+                font-black
+                uppercase
+                leading-none
+                tracking-[0.02em]
+              "
+            >
+              MOSU
+            </h1>
           </div>
 
           {/* DESCRIPTION */}
@@ -257,69 +279,54 @@ scrub: 0.5,
           >
             {description}
           </p>
+        </div>
 
-          {/* FULL WIDTH IMAGES */}
+        {/* =========================================
+            FIRST IMAGE
+        ========================================= */}
 
-          <div
-            className="
-              relative
-              z-10
-              mt-0
-              flex
-              w-full
-              flex-col
-              gap-8
-              pb-12
-            "
-          >
-            {/* FIRST IMAGE */}
+        <div
+          ref={mobileImage1}
+          className="
+            relative
+            h-[100svh]
+            w-full
+            overflow-hidden
+            bg-[#242323]
+          "
+        >
+          <Image
+            src={leftImage}
+            alt="MOSU creative studio"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
-            <div
-              ref={mobileImage1}
-              className="
-                relative
-                left-1/2
-                h-[75svh]
-                w-screen
-                -translate-x-1/2
-                overflow-hidden
-                bg-[#242323]
-              "
-            >
-              <Image
-                src={leftImage}
-                alt="MOSU creative studio founder"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-center"
-              />
-            </div>
+        {/* =========================================
+            SECOND IMAGE
+        ========================================= */}
 
-            {/* SECOND IMAGE */}
-
-            <div
-              ref={mobileImage2}
-              className="
-                relative
-                left-1/2
-                h-[75svh]
-                w-screen
-                -translate-x-1/2
-                overflow-hidden
-                bg-[#242323]
-              "
-            >
-              <Image
-                src={rightImage}
-                alt="MOSU creative studio founder"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-center"
-              />
-            </div>
-          </div>
+        <div
+          ref={mobileImage2}
+          className="
+            relative
+            h-[100svh]
+            w-full
+            overflow-hidden
+            bg-[#242323]
+          "
+        >
+          <Image
+            src={rightImage}
+            alt="MOSU creative studio"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
         </div>
       </div>
 
@@ -424,7 +431,7 @@ scrub: 0.5,
             </h1>
           </div>
 
-          {/* PARAGRAPH */}
+          {/* DESCRIPTION */}
 
           <p
             ref={desktopParagraph}
