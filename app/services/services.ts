@@ -359,7 +359,7 @@ export const services: Service[] = [
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803657/cb11.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803655/cb14.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803655/cb15.png",
-      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803654/cb17.png",
+      "https://res.cloudinary.com/i1hfhoaw/image/upload/v1797605836/cb17_1.png",
      
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803651/cb18.png",
       "https://res.cloudinary.com/i1hfhoaw/image/upload/v1795803651/cb19.png",
