@@ -95,6 +95,8 @@ export default function FlipSection() {
       });
     });
 
+    
+
     return () => {
       mm.revert();
     };
@@ -170,6 +172,7 @@ export default function FlipSection() {
   text-white
 "
           >
+            
             {/* Label */}
             <p
               className="
@@ -180,7 +183,7 @@ export default function FlipSection() {
                 text-white/60
               "
             >
-              Bespoke
+              01
             </p>
 
             {/* Heading */}
@@ -282,7 +285,7 @@ export default function FlipSection() {
               text-white/60
             "
           >
-            Bespoke
+            01
           </p>
 
           {/* Heading */}

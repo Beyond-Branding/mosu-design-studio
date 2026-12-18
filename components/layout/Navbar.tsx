@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -66,24 +65,21 @@ export default function Navbar({ backLink }: NavbarProps) {
 {backLink && (
   <Link
     href={backLink.href}
+    aria-label={backLink.label || "Go back"}
     className="
       fixed
       left-3
       top-7
       z-20
-      inline-flex
+      flex
+      h-10
+      w-10
       items-center
-      gap-2
+      justify-center
       rounded-full
       border
       border-white/25
       bg-[#242323]/70
-      px-3
-      py-2
-      text-[7px]
-      font-medium
-      uppercase
-      tracking-[0.15em]
       text-white/80
       backdrop-blur-md
       transition-all
@@ -93,20 +89,13 @@ export default function Navbar({ backLink }: NavbarProps) {
       hover:bg-white
       hover:text-black
       sm:left-6
-      sm:px-4
-      sm:py-2.5
-      sm:text-[9px]
-      sm:tracking-[0.2em]
       lg:hidden
     "
   >
-    <ArrowLeft className="h-3 w-3 shrink-0" />
-    <span className="whitespace-nowrap">
-      {backLink.label}
-    </span>
+    <ArrowLeft className="h-5 w-5 shrink-0" />
   </Link>
 )}
-
+    
 
           {/* CENTER LOGO */}
           <Link
@@ -143,13 +132,23 @@ export default function Navbar({ backLink }: NavbarProps) {
           </nav>
 
           {/* MOBILE MENU BUTTON */}
-          <button
-            onClick={() => setOpen(true)}
-            className="ml-auto text-white lg:hidden"
-            aria-label="Open menu"
-          >
-            <Menu size={34} />
-          </button>
+          {/* MOBILE MENU BUTTON */}
+<button
+  onClick={() => setOpen(true)}
+  aria-label="Open menu"
+  className="
+    ml-auto
+    flex
+    h-10
+    w-10
+    items-center
+    justify-center
+    text-white
+    lg:hidden
+  "
+>
+  <Menu className="h-5 w-5" />
+</button>
         </div>
       </header>
 

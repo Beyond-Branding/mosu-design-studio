@@ -223,7 +223,7 @@ useLayoutEffect(() => {
      <Navbar
   backLink={{
     href: "/projects",
-    label: "Back to Projects",
+    label: "",
   }}
 />
 

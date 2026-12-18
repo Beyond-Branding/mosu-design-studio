@@ -152,7 +152,7 @@ export default function ServicePage() {
      <Navbar
   backLink={{
     href: "/services",
-    label: "Back to Products",
+    label: "",
   }}
 />
 
