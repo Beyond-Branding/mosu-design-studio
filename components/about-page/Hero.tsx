@@ -437,7 +437,7 @@ scrub: 0.5,
               text-neutral-300
               md:text-base
               lg:max-w-full
-              lg:text-xl
+              lg:text-lg
             "
           >
             {description}
