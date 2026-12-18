@@ -66,7 +66,7 @@ export default function AboutHero() {
 
         tl.to(title, {
           scale: 0.62,
-          y: "-10svh",
+          y: "-3svh",
           duration: 1.2,
           ease: "none",
         });
@@ -122,8 +122,8 @@ export default function AboutHero() {
           scrollTrigger: {
             trigger: element,
             start: "top top",
-            end: "+=2800",
-            scrub: 0.8,
+            end: "+=1800",
+scrub: 0.5,
             pin: pin,
             pinSpacing: true,
             anticipatePin: 1,
@@ -245,7 +245,7 @@ export default function AboutHero() {
               relative
               z-20
               mx-auto
-              mt-16
+              -mt-16
               w-full
               max-w-[380px]
               px-6
@@ -264,7 +264,7 @@ export default function AboutHero() {
             className="
               relative
               z-10
-              mt-24
+              mt-0
               flex
               w-full
               flex-col
@@ -429,7 +429,7 @@ export default function AboutHero() {
           <p
             ref={desktopParagraph}
             className="
-              mt-8
+              -mt-4 lg:-mt-4
               w-full
               max-w-[500px]
               text-sm
@@ -437,7 +437,7 @@ export default function AboutHero() {
               text-neutral-300
               md:text-base
               lg:max-w-full
-              lg:text-lg
+              lg:text-xl
             "
           >
             {description}
