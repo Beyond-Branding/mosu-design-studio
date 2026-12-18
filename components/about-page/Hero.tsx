@@ -40,7 +40,7 @@ export default function AboutHero() {
       const mm = gsap.matchMedia();
 
       /* =========================================
-         TABLET + DESKTOP
+         TABLET + DESKTOP - UNCHANGED
       ========================================= */
 
       mm.add("(min-width: 768px)", () => {
@@ -102,10 +102,10 @@ export default function AboutHero() {
           return;
         }
 
-        // Initial text states
-
+        // Initial states
         gsap.set(title, {
           scale: 1,
+          x: 0,
           y: 0,
           opacity: 1,
           transformOrigin: "center center",
@@ -113,16 +113,15 @@ export default function AboutHero() {
 
         gsap.set(paragraph, {
           opacity: 0,
-          y: 30,
+          y: 25,
         });
 
-        // Text animation and pinning
-
+        // Pinned mobile animation
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: pin,
             start: "top top",
-            end: "+=650",
+            end: "+=750",
             scrub: 0.4,
             pin: true,
             pinSpacing: true,
@@ -131,32 +130,28 @@ export default function AboutHero() {
           },
         });
 
-        // Title moves upwards
-        tl.to(title, {
-          scale: 0.62,
-          y: "-10svh",
-          duration: 0.6,
-          ease: "none",
-        });
-
-        // Description appears
+        // 1. Keep title centered while description appears
         tl.to(paragraph, {
           opacity: 1,
           y: 0,
-          duration: 0.5,
+          duration: 1,
           ease: "none",
         });
 
-        // Title and description move out
+        // 2. Hold title and description together briefly
+        tl.to({}, {
+          duration: 0.35,
+        });
+
+        // 3. Move both out to reveal images
         tl.to([title, paragraph], {
           y: "-100svh",
           opacity: 0,
-          duration: 0.5,
+          duration: 0.7,
           ease: "none",
         });
 
         // Images reveal separately as the user scrolls
-
         const imageAnimations = [image1, image2].map((image) => {
           return gsap.fromTo(
             image,
@@ -212,14 +207,18 @@ export default function AboutHero() {
           ref={mobilePin}
           className="
             relative
+            flex
             min-h-[100svh]
+            flex-col
+            items-center
+            justify-center
             overflow-hidden
             bg-[#242323]
             px-0
-            pt-[23svh]
+            py-10
           "
         >
-          {/* TITLE */}
+          {/* TITLE - ALWAYS CENTERED INITIALLY */}
 
           <div
             ref={mobileTitle}
@@ -259,7 +258,7 @@ export default function AboutHero() {
             </h1>
           </div>
 
-          {/* DESCRIPTION */}
+          {/* DESCRIPTION - APPEARS ON SCROLL */}
 
           <p
             ref={mobileParagraph}
@@ -267,7 +266,7 @@ export default function AboutHero() {
               relative
               z-20
               mx-auto
-              -mt-16
+              mt-6
               w-full
               max-w-[380px]
               px-6
@@ -281,9 +280,7 @@ export default function AboutHero() {
           </p>
         </div>
 
-        {/* =========================================
-            FIRST IMAGE
-        ========================================= */}
+        {/* FIRST IMAGE */}
 
         <div
           ref={mobileImage1}
@@ -305,9 +302,7 @@ export default function AboutHero() {
           />
         </div>
 
-        {/* =========================================
-            SECOND IMAGE
-        ========================================= */}
+        {/* SECOND IMAGE */}
 
         <div
           ref={mobileImage2}
@@ -331,7 +326,7 @@ export default function AboutHero() {
       </div>
 
       {/* =========================================
-          TABLET + DESKTOP
+          TABLET + DESKTOP - UNCHANGED
       ========================================= */}
 
       <div className="hidden min-h-screen md:block">
