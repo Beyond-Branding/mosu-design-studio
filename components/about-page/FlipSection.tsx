@@ -104,15 +104,17 @@ export default function FlipSection() {
 
   return (
     <section
-      ref={sectionRef}
-      className="
-        relative
-        min-h-screen
-        overflow-hidden
-        bg-[#242323]
-        lg:h-screen
-      "
-    >
+  ref={sectionRef}
+  className="
+    relative
+    hidden
+    min-h-screen
+    overflow-hidden
+    bg-[#242323]
+    lg:block
+    lg:h-screen
+  "
+>
       {/* ==========================================================
           DESKTOP
           ========================================================== */}
@@ -225,103 +227,7 @@ export default function FlipSection() {
         </div>
       </div>
 
-      {/* ==========================================================
-          MOBILE / TABLET
-          NO ANIMATION
-          ========================================================== */}
-
-      <div
-        className="
-          relative
-          h-screen
-          w-full
-          lg:hidden
-        "
-      >
-        {/* Image */}
-        <Image
-  src="https://res.cloudinary.com/i1hfhoaw/image/upload/v1793383533/bespoke_by_nature.png"
-  alt="Bespoke by Nature"
-  fill
-  priority
-  quality={100}
-  sizes="100vw"
-  className="object-cover"
-/>
-
-        {/* Dark Overlay */}
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-t
-            from-black/90
-            via-black/45
-            to-black/10
-          "
-        />
-
-        {/* Content */}
-        <div
-          className="
-            absolute
-            inset-0
-            z-20
-            flex
-            flex-col
-            justify-end
-            p-6
-            text-white
-            sm:p-8
-          "
-        >
-          {/* Label */}
-          <p
-            className="
-              mb-3
-              text-[11px]
-              uppercase
-              tracking-[0.35em]
-              text-white/60
-            "
-          >
-            01
-          </p>
-
-          {/* Heading */}
-          <h2
-            className="
-              text-5xl
-              font-black
-              uppercase
-              leading-[0.9]
-              text-white
-              sm:text-6xl
-            "
-          >
-            Bespoke
-            <br />
-            by Nature
-          </h2>
-
-          {/* Description */}
-          <p
-            className="
-              mt-6
-              max-w-md
-              text-sm
-              leading-relaxed
-              text-white/75
-              sm:text-base
-            "
-          >
-            Every piece is conceived for a specific space, story and
-            purpose. From art installations and mirrors to lighting,
-            furniture and sculptural elements, nothing feels generic or
-            off-the-shelf.
-          </p>
-        </div>
-      </div>
+      
     </section>
   );
 }

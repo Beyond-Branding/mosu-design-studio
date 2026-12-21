@@ -40,7 +40,7 @@ export default function AboutHero() {
       const mm = gsap.matchMedia();
 
       /* =========================================
-         TABLET + DESKTOP - UNCHANGED
+         TABLET + DESKTOP
       ========================================= */
 
       mm.add("(min-width: 768px)", () => {
@@ -102,7 +102,6 @@ export default function AboutHero() {
           return;
         }
 
-        // Initial states
         gsap.set(title, {
           scale: 1,
           x: 0,
@@ -113,74 +112,85 @@ export default function AboutHero() {
 
         gsap.set(paragraph, {
           opacity: 0,
-          y: 25,
+          y: 20,
         });
 
-        // Pinned mobile animation
+        gsap.set([image1, image2], {
+          yPercent: 100,
+        });
+
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: pin,
             start: "top top",
-            end: "+=750",
+            end: "+=1500",
             scrub: 0.4,
             pin: true,
-            pinSpacing: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
 
-        // 1. Keep title centered while description appears
-        tl.to(paragraph, {
-          opacity: 1,
-          y: 0,
+        // 1. Title shrinks while staying centered
+        tl.to(title, {
+          scale: 0.65,
           duration: 1,
           ease: "none",
         });
 
-        // 2. Hold title and description together briefly
-        tl.to({}, {
-          duration: 0.35,
-        });
+        // 2. Description appears
+        tl.to(
+          paragraph,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "none",
+          },
+          "-=0.15"
+        );
 
-        // 3. Move both out to reveal images
-        tl.to([title, paragraph], {
-          y: "-100svh",
-          opacity: 0,
-          duration: 0.7,
+        // 3. Title and description move upwards
+        // while the first image enters
+        tl.to(
+          [title, paragraph],
+          {
+            y: "-100svh",
+            duration: 1,
+            ease: "none",
+          }
+        );
+
+        tl.to(
+          image1,
+          {
+            yPercent: 0,
+            duration: 1,
+            ease: "none",
+          },
+          "<"
+        );
+
+        // 4. First image moves up as second image enters
+        tl.to(image1, {
+          yPercent: -100,
+          duration: 1,
           ease: "none",
         });
 
-        // Images reveal separately as the user scrolls
-        const imageAnimations = [image1, image2].map((image) => {
-          return gsap.fromTo(
-            image,
-            {
-              y: 50,
-              autoAlpha: 0.7,
-            },
-            {
-              y: 0,
-              autoAlpha: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: image,
-                start: "top 90%",
-                end: "top 45%",
-                scrub: 0.5,
-              },
-            }
-          );
-        });
+        tl.to(
+          image2,
+          {
+            yPercent: 0,
+            duration: 1,
+            ease: "none",
+          },
+          "<"
+        );
 
         return () => {
           tl.scrollTrigger?.kill();
           tl.kill();
-
-          imageAnimations.forEach((animation) => {
-            animation.scrollTrigger?.kill();
-            animation.kill();
-          });
         };
       });
     }, element);
@@ -200,15 +210,12 @@ export default function AboutHero() {
       ========================================= */}
 
       <div className="block md:hidden">
-
-        {/* TITLE + DESCRIPTION */}
-
         <div
           ref={mobilePin}
           className="
             relative
             flex
-            min-h-[100svh]
+            h-[100svh]
             flex-col
             items-center
             justify-center
@@ -218,7 +225,39 @@ export default function AboutHero() {
             py-10
           "
         >
-          {/* TITLE - ALWAYS CENTERED INITIALLY */}
+          {/* FIRST IMAGE */}
+
+          <div
+            ref={mobileImage1}
+            className="absolute inset-0 z-10"
+          >
+            <Image
+              src={leftImage}
+              alt="MOSU creative studio"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </div>
+
+          {/* SECOND IMAGE */}
+
+          <div
+            ref={mobileImage2}
+            className="absolute inset-0 z-10"
+          >
+            <Image
+              src={rightImage}
+              alt="MOSU creative studio"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </div>
+
+          {/* TITLE */}
 
           <div
             ref={mobileTitle}
@@ -258,7 +297,7 @@ export default function AboutHero() {
             </h1>
           </div>
 
-          {/* DESCRIPTION - APPEARS ON SCROLL */}
+          {/* DESCRIPTION */}
 
           <p
             ref={mobileParagraph}
@@ -266,67 +305,23 @@ export default function AboutHero() {
               relative
               z-20
               mx-auto
-              mt-6
+              mt-4
               w-full
               max-w-[380px]
               px-6
               text-center
               text-[15px]
-              leading-[1.8]
+              leading-[1.7]
               text-neutral-300
             "
           >
             {description}
           </p>
         </div>
-
-        {/* FIRST IMAGE */}
-
-        <div
-          ref={mobileImage1}
-          className="
-            relative
-            h-[100svh]
-            w-full
-            overflow-hidden
-            bg-[#242323]
-          "
-        >
-          <Image
-            src={leftImage}
-            alt="MOSU creative studio"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-
-        {/* SECOND IMAGE */}
-
-        <div
-          ref={mobileImage2}
-          className="
-            relative
-            h-[100svh]
-            w-full
-            overflow-hidden
-            bg-[#242323]
-          "
-        >
-          <Image
-            src={rightImage}
-            alt="MOSU creative studio"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
       </div>
 
       {/* =========================================
-          TABLET + DESKTOP - UNCHANGED
+          TABLET + DESKTOP - PRESERVED
       ========================================= */}
 
       <div className="hidden min-h-screen md:block">
