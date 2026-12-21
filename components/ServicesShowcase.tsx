@@ -131,10 +131,12 @@ mm.add("(max-width: 767px)", () => {
 
   gsap.set(".hero-words", {
     y: 0,
+    scale: 1,
+    transformOrigin: "center center",
   });
 
   gsap.set(".services-wrapper", {
-    y: "55vh",
+    y: "65vh",
     autoAlpha: 1,
   });
 
@@ -152,7 +154,7 @@ mm.add("(max-width: 767px)", () => {
     scrollTrigger: {
       trigger: element,
       start: "top top",
-      end: `+=${Math.max(1000, items.length * 150 + 350)}`,
+      end: `+=${Math.max(1400, items.length * 170 + 500)}`,
       scrub: 0.5,
       pin: pinElement,
       pinSpacing: true,
@@ -161,35 +163,42 @@ mm.add("(max-width: 767px)", () => {
     },
   });
 
-  // 1. WE DO moves upwards
+  // 1. WE DO becomes smaller
   tl.to(".hero-words", {
-    y: "-35vh",
-    duration: 0.7,
+  scale: 0.65,
+  duration: 0.8,
+  ease: "power2.inOut",
+});
+
+  // 2. WE DO moves towards the top, leaving space for services
+  tl.to(".hero-words", {
+    y: "-18vh",
+    duration: 0.6,
     ease: "power2.inOut",
   });
 
-  // 2. Services move into view
+  // 3. Services move up from below
   tl.to(".services-wrapper", {
     y: 0,
-    duration: 0.5,
+    duration: 0.8,
     ease: "power2.out",
   });
 
-  // 3. Services appear faster, one by one
+  // 4. Services appear one by one
   items.forEach((item) => {
     tl.to(item, {
       autoAlpha: 1,
       y: 0,
-      duration: 0.25,
+      duration: 0.3,
       ease: "power2.out",
     });
   });
 
-  // 4. View All Products appears
+  // 5. View All Products appears
   tl.to(".services-button", {
     autoAlpha: 1,
     y: 0,
-    duration: 0.3,
+    duration: 0.4,
     ease: "power2.out",
   });
 
