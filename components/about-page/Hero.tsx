@@ -14,6 +14,9 @@ const leftImage =
 const rightImage =
   "https://res.cloudinary.com/i1hfhoaw/image/upload/v1790086221/IMG_0688.jpg";
 
+const mobileImage =
+  "https://res.cloudinary.com/i1hfhoaw/image/upload/v1789642206/founders_3.png";
+
 const description =
   "MOSU is a Bombay-based creative studio crafting bespoke art, sculptural objects and architectural elements for luxury residences, hotels and resorts, with a distinctive sensitivity to material, craft and detail.";
 
@@ -26,10 +29,10 @@ export default function AboutHero() {
 
   // Mobile refs
   const mobilePin = useRef<HTMLDivElement>(null);
+  const mobileText = useRef<HTMLDivElement>(null);
   const mobileTitle = useRef<HTMLDivElement>(null);
   const mobileParagraph = useRef<HTMLParagraphElement>(null);
-  const mobileImage1 = useRef<HTMLDivElement>(null);
-  const mobileImage2 = useRef<HTMLDivElement>(null);
+  const mobileImageRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const element = section.current;
@@ -93,19 +96,19 @@ export default function AboutHero() {
 
       mm.add("(max-width: 767px)", () => {
         const pin = mobilePin.current;
+        const text = mobileText.current;
         const title = mobileTitle.current;
         const paragraph = mobileParagraph.current;
-        const image1 = mobileImage1.current;
-        const image2 = mobileImage2.current;
+        const image = mobileImageRef.current;
 
-        if (!pin || !title || !paragraph || !image1 || !image2) {
-          return;
-        }
+        if (!pin || !text || !title || !paragraph || !image) return;
+
+        gsap.set(text, {
+          y: 0,
+        });
 
         gsap.set(title, {
           scale: 1,
-          x: 0,
-          y: 0,
           opacity: 1,
           transformOrigin: "center center",
         });
@@ -115,8 +118,9 @@ export default function AboutHero() {
           y: 20,
         });
 
-        gsap.set([image1, image2], {
-          yPercent: 100,
+        gsap.set(image, {
+          opacity: 0,
+          y: 35,
         });
 
         const tl = gsap.timeline({
@@ -131,14 +135,14 @@ export default function AboutHero() {
           },
         });
 
-        // 1. Title shrinks while staying centered
+        // 1. Title shrinks
         tl.to(title, {
           scale: 0.65,
           duration: 1,
           ease: "none",
         });
 
-        // 2. Description appears
+        // 2. Description appears completely
         tl.to(
           paragraph,
           {
@@ -147,46 +151,23 @@ export default function AboutHero() {
             duration: 0.8,
             ease: "none",
           },
-          "-=0.15"
+          ">"
         );
 
-        // 3. Title and description move upwards
-        // while the first image enters
-        tl.to(
-          [title, paragraph],
-          {
-            y: "-100svh",
-            duration: 1,
-            ease: "none",
-          }
-        );
-
-        tl.to(
-          image1,
-          {
-            yPercent: 0,
-            duration: 1,
-            ease: "none",
-          },
-          "<"
-        );
-
-        // 4. First image moves up as second image enters
-        tl.to(image1, {
-          yPercent: -100,
+        // 3. Move title and description upwards together
+        tl.to(text, {
+          y: "-20svh",
           duration: 1,
           ease: "none",
-        });
+        }, ">");
 
-        tl.to(
-          image2,
-          {
-            yPercent: 0,
-            duration: 1,
-            ease: "none",
-          },
-          "<"
-        );
+        // 4. Image appears ONLY after the text movement finishes
+        tl.to(image, {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "none",
+        }, ">");
 
         return () => {
           tl.scrollTrigger?.kill();
@@ -214,114 +195,115 @@ export default function AboutHero() {
           ref={mobilePin}
           className="
             relative
-            flex
             h-[100svh]
-            flex-col
-            items-center
-            justify-center
             overflow-hidden
             bg-[#242323]
-            px-0
-            py-10
           "
         >
-          {/* FIRST IMAGE */}
+          {/* TITLE + DESCRIPTION GROUP */}
 
           <div
-            ref={mobileImage1}
-            className="absolute inset-0 z-10"
-          >
-            <Image
-              src={leftImage}
-              alt="MOSU creative studio"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
-
-          {/* SECOND IMAGE */}
-
-          <div
-            ref={mobileImage2}
-            className="absolute inset-0 z-10"
-          >
-            <Image
-              src={rightImage}
-              alt="MOSU creative studio"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
-
-          {/* TITLE */}
-
-          <div
-            ref={mobileTitle}
+            ref={mobileText}
             className="
-              relative
+              absolute
+              left-0
+              top-1/2
               z-20
               flex
+              w-full
+              -translate-y-1/2
               flex-col
               items-center
-              gap-4
-              px-5
               text-center
             "
           >
-            <h2
-              className="
-                text-[48px]
-                font-black
-                uppercase
-                leading-none
-                tracking-[-0.04em]
-              "
-            >
-              WE'RE
-            </h2>
+            {/* TITLE */}
 
-            <h1
+            <div
+              ref={mobileTitle}
               className="
-                text-[64px]
-                font-black
-                uppercase
-                leading-none
-                tracking-[0.02em]
+                flex
+                flex-col
+                items-center
+                gap-4
+                px-5
+                text-center
               "
             >
-              MOSU
-            </h1>
+              <h2
+                className="
+                  text-[48px]
+                  font-black
+                  uppercase
+                  leading-none
+                  tracking-[-0.04em]
+                "
+              >
+                WE'RE
+              </h2>
+
+              <h1
+                className="
+                  text-[64px]
+                  font-black
+                  uppercase
+                  leading-none
+                  tracking-[0.02em]
+                "
+              >
+                MOSU
+              </h1>
+            </div>
+
+            {/* DESCRIPTION */}
+
+            <p
+              ref={mobileParagraph}
+              className="
+                mx-auto
+                mt-4
+                w-full
+                max-w-[380px]
+                px-6
+                text-center
+                text-[15px]
+                leading-[1.7]
+                text-neutral-300
+              "
+            >
+              {description}
+            </p>
           </div>
 
-          {/* DESCRIPTION */}
+          {/* HORIZONTAL IMAGE */}
 
-          <p
-            ref={mobileParagraph}
+          <div
+            ref={mobileImageRef}
             className="
-              relative
-              z-20
-              mx-auto
-              mt-4
+              absolute
+              left-0
+              top-[calc(50%+12svh)]
+              z-10
               w-full
-              max-w-[380px]
-              px-6
-              text-center
-              text-[15px]
-              leading-[1.7]
-              text-neutral-300
+              px-0
             "
           >
-            {description}
-          </p>
+            <div className="relative h-[55vw] w-full">
+              <Image
+                src={mobileImage}
+                alt="MOSU creative studio"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
       {/* =========================================
-          TABLET + DESKTOP - PRESERVED
+          TABLET + DESKTOP - UNCHANGED
       ========================================= */}
 
       <div className="hidden min-h-screen md:block">
@@ -391,8 +373,6 @@ export default function AboutHero() {
             lg:px-10
           "
         >
-          {/* TITLE */}
-
           <div ref={desktopTitle}>
             <h2
               className="
@@ -420,8 +400,6 @@ export default function AboutHero() {
               MOSU
             </h1>
           </div>
-
-          {/* DESCRIPTION */}
 
           <p
             ref={desktopParagraph}
