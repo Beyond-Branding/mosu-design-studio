@@ -49,11 +49,11 @@ export interface Project {
 
 export const projects: Project[] = [
   // ============================================================
-  // 01 — TAJ GATEWAY PALOLEM
+  // 01 — IHCL Gateway PALOLEM
   // ============================================================
 
   {
-    title: "TAJ GATEWAY PALOLEM",
+    title: "IHCL GATEWAY PALOLEM",
     slug: "taj-gateway-palolem",
 
     category: "HOSPITALITY",
