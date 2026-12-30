@@ -144,7 +144,7 @@ export default function LandingHero() {
               lg:text-[14px]
             "
           >
-            TAJ GATEWAY PALOLEM
+            IHCL GATEWAY PALOLEM
           </p>
         </div>
       </div>
